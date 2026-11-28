@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_mail_mass_mailing_form" model="ir.ui.view">
+        <field name="name">mailing.mailing.view.form.inherit.ahasend</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form" />
+        <field name="arch" type="xml">
+            <!-- Odoo shows the mail server of a mailing in developer mode
+                 only, so the warning comes with a button -->
+            <xpath expr="//field[@name='warning_message']/.." position="after">
+                <field name="ahasend_marketing_missing" invisible="1" />
+                <button
+                    type="object"
+                    name="action_ahasend_use_marketing_server"
+                    string="Use the AhaSend marketing server"
+                    icon="oi-arrow-right"
+                    class="btn btn-link py-0"
+                    invisible="not ahasend_marketing_missing or state != 'draft'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
