@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ahasend.sandbox</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail_ahasend.res_config_settings_view_form" />
+        <!-- Views apply by priority, each one right after the AhaSend setting:
+             the highest priority comes first. Sending, tracking, inbound,
+             test copies, toolbox. -->
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='mail_ahasend']" position="after">
+                <setting
+                    id="mail_sandbox_ahasend"
+                    string="AhaSend test copies"
+                    help="Neutralized copies of this database send their email to the AhaSend sandbox, where you can view it. Nothing is delivered."
+                    invisible="not mail_ahasend_enabled"
+                >
+                    <field name="mail_sandbox_ahasend_is_copy" invisible="1" />
+                    <field name="mail_sandbox_ahasend_is_forced" invisible="1" />
+                    <div class="content-group">
+                        <div class="mt8" invisible="mail_sandbox_ahasend_smtp_user">
+                            <button
+                                type="object"
+                                name="action_ahasend_create_sandbox_credential"
+                                noSaveDialog="true"
+                                string="Create sandbox credential"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                            <div class="text-muted">
+                                Safe to click: the email of this database keeps
+                                going out as it does now.
+                            </div>
+                        </div>
+                        <div
+                            class="row mt8"
+                            invisible="not mail_sandbox_ahasend_smtp_user"
+                        >
+                            <label
+                                for="mail_sandbox_ahasend_mode"
+                                string="Sandbox mode"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                class="col-lg-8"
+                                name="mail_sandbox_ahasend_mode"
+                                widget="radio"
+                            />
+                        </div>
+                        <div
+                            class="mt8 text-warning"
+                            invisible="not mail_sandbox_ahasend_is_forced or mail_sandbox_ahasend_is_copy"
+                        >
+                            <i class="fa fa-flask" title="Sandbox" /> All email of this
+                            database goes to the AhaSend sandbox. Nothing is delivered.
+                        </div>
+                        <div
+                            class="mt8"
+                            invisible="not mail_sandbox_ahasend_smtp_user"
+                        >
+                            <button
+                                type="object"
+                                name="action_ahasend_clear_sandbox_credential"
+                                string="Disconnect test copies"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                                confirm="This removes the sandbox username and password from Odoo. Copies made from now on send no email at all, and the sandbox mode goes back to Automatic. The credential stays in your AhaSend account; you can delete it on the credentials page of the dashboard."
+                            />
+                        </div>
+                        <div
+                            class="mt8 text-success"
+                            invisible="not mail_sandbox_ahasend_is_copy"
+                        >
+                            <i class="fa fa-flask" title="Sandbox" /> This database is a
+                            neutralized copy: its email goes to the AhaSend sandbox.
+                        </div>
+                        <div
+                            class="mt8"
+                            invisible="not mail_sandbox_ahasend_is_copy and not mail_sandbox_ahasend_is_forced"
+                        >
+                            <a
+                                href="https://dash.ahasend.com/account/-/transactional/messages"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            ><i class="oi oi-arrow-right" /> View the email in AhaSend</a>
+                        </div>
+                        <div class="mt8" invisible="not mail_sandbox_ahasend_is_copy">
+                            <button
+                                type="object"
+                                name="action_ahasend_sandbox_server_setup"
+                                noSaveDialog="true"
+                                string="Use the AhaSend sandbox"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                        </div>
+                        <div class="mt16" groups="base.group_no_one">
+                            <div class="o_form_label">Manual credential setup</div>
+                            <div class="text-muted">
+                                Only needed when you create the sandbox credential
+                                in the AhaSend dashboard yourself, or to fill it in
+                                in a copy.
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="mail_sandbox_ahasend_smtp_user"
+                                    string="Username"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field
+                                    class="col-lg-8"
+                                    name="mail_sandbox_ahasend_smtp_user"
+                                />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="mail_sandbox_ahasend_smtp_password"
+                                    string="Password"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field
+                                    class="col-lg-8"
+                                    name="mail_sandbox_ahasend_smtp_password"
+                                    password="True"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
