@@ -35,7 +35,7 @@ addon | version | summary
 
 Install the features you want. Each one installs `mail_ahasend`, which holds
 the account settings. Delivery tracking also needs `mail_tracking` from
-[OCA/mail](https://github.com/OCA/mail).
+[OCA/mail](https://github.com/OCA/mail). To see AhaSend events in the statistics of a mailing, add mail_tracking_mass_mailing from the same repository.
 
 ## License
 
