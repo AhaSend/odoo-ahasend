@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.ahasend.mass_mailing</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mass_mailing.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <!-- In the Email Marketing settings, after Odoo's own setting for
+                 a dedicated mail server -->
+            <setting name="dedicated_server_setting_container" position="after">
+                <setting
+                    id="mass_mailing_ahasend"
+                    string="Email Marketing through AhaSend"
+                    help="Send your mailings from a marketing domain of their own in AhaSend, apart from your other email."
+                    documentation="https://ahasend.com/docs/guides/odoo"
+                >
+                    <field name="mass_mailing_ahasend_credential_id" invisible="1" />
+                    <field name="mass_mailing_ahasend_is_default" invisible="1" />
+                    <field name="mass_mailing_ahasend_unsubscribe_ok" invisible="1" />
+                    <div class="mt8 text-muted" invisible="mail_ahasend_enabled">
+                        Turn on Use AhaSend in the general settings first, under Emails.
+                    </div>
+                    <div class="content-group" invisible="not mail_ahasend_enabled">
+                        <div class="row mt16">
+                            <label
+                                for="mass_mailing_ahasend_domain"
+                                string="Marketing domain"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field
+                                class="col-lg-7"
+                                name="mass_mailing_ahasend_domain"
+                                placeholder="news.example.com"
+                                readonly="mass_mailing_ahasend_credential_id"
+                            />
+                        </div>
+                        <div
+                            class="row"
+                            invisible="not mass_mailing_ahasend_credential_id"
+                        >
+                            <label
+                                for="mass_mailing_ahasend_from"
+                                string="Send from"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field
+                                class="col-lg-7"
+                                name="mass_mailing_ahasend_from"
+                                placeholder="Your Company &lt;news@news.example.com&gt;"
+                            />
+                        </div>
+                        <div class="mt8" invisible="mass_mailing_ahasend_credential_id">
+                            <button
+                                type="object"
+                                name="action_ahasend_connect_marketing"
+                                noSaveDialog="true"
+                                string="Connect Email Marketing"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                            <div class="text-muted">
+                                The domain must be set to the sending type
+                                Marketing in AhaSend.
+                            </div>
+                        </div>
+                        <div
+                            class="mt8 text-success"
+                            invisible="not mass_mailing_ahasend_credential_id or not mass_mailing_ahasend_is_default"
+                        >
+                            <i class="fa fa-check" title="Connected" /> New mailings go
+                            out through the mail server AhaSend marketing.
+                        </div>
+                        <div
+                            class="mt8 text-warning"
+                            invisible="not mass_mailing_ahasend_credential_id or mass_mailing_ahasend_is_default"
+                        >
+                            <i class="fa fa-exclamation-triangle" title="Warning" />
+                            Email Marketing uses another mail server by default. Pick
+                            AhaSend marketing as the dedicated server above.
+                        </div>
+                        <div
+                            class="mt8 text-warning"
+                            invisible="not mass_mailing_ahasend_credential_id or mass_mailing_ahasend_unsubscribe_ok"
+                        >
+                            <i class="fa fa-exclamation-triangle" title="Warning" />
+                            This Odoo is not on an https:// address, so AhaSend replaces
+                            the unsubscribe header of your mailings with its own link.
+                        </div>
+                        <div
+                            class="mt8"
+                            invisible="not mass_mailing_ahasend_credential_id"
+                        >
+                            <button
+                                type="object"
+                                name="action_ahasend_check_marketing"
+                                string="Check the domain in AhaSend"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                        </div>
+                        <div
+                            class="mt8"
+                            invisible="not mass_mailing_ahasend_credential_id"
+                        >
+                            <button
+                                type="object"
+                                name="action_ahasend_disconnect_marketing"
+                                string="Disconnect Email Marketing"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                                confirm="This deletes the SMTP credential in AhaSend and the mail server AhaSend marketing in Odoo. Mailings that are not sent yet go out through your other mail servers. The domain keeps the sending type Marketing in AhaSend."
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>
