@@ -75,12 +75,48 @@ class TestAhaSendApi(BaseCommon):
         )
 
     def test_request_error(self):
+        answer = json_response({"message": "Server error"}, status=500)
+        with (
+            patch(REQUEST, return_value=answer),
+            self.assertRaisesRegex(UserError, "AhaSend answered 500: Server error"),
+        ):
+            self.api._ahasend_request("GET", "/suppressions")
+
+    def test_request_error_unauthorized(self):
         answer = json_response({"message": "Unauthorized"}, status=401)
         with (
             patch(REQUEST, return_value=answer),
-            self.assertRaisesRegex(UserError, "Unauthorized"),
+            self.assertRaisesRegex(UserError, "does not accept the API key"),
         ):
             self.api._ahasend_request("GET", "/suppressions")
+
+    def test_request_error_names_missing_scope(self):
+        answer = json_response(
+            {"message": "api key does not have sufficient permissions"}, status=403
+        )
+        with (
+            patch(REQUEST, return_value=answer),
+            self.assertRaisesRegex(
+                UserError, "needs the webhooks:write:all permission"
+            ),
+        ):
+            self.api._ahasend_request("POST", "/webhooks", json={})
+
+    def test_scope(self):
+        for method, path, scope in (
+            ("POST", "/webhooks", "webhooks:write:all"),
+            ("DELETE", "/webhooks/wh-1", "webhooks:delete:all"),
+            ("POST", "/routes", "routes:write:all"),
+            ("POST", "/smtp-credentials", "smtp-credentials:write:all"),
+            ("GET", "/messages", "messages:read:all"),
+            ("GET", "/domains/example.com", "domains:read"),
+            ("PUT", "/domains/example.com", "domains:write"),
+            ("POST", "/suppressions", "suppressions:write"),
+            ("DELETE", "/suppressions/a@example.com", "suppressions:delete"),
+            ("GET", "", "accounts:read"),
+            ("GET", "/unknown", False),
+        ):
+            self.assertEqual(self.api._ahasend_scope(method, path), scope, path)
 
     def test_request_error_has_status(self):
         answer = json_response({"message": "Forbidden"}, status=403)
@@ -97,6 +133,16 @@ class TestAhaSendApi(BaseCommon):
         answer = json_response({"message": "Not found"}, status=404)
         with patch(REQUEST, return_value=answer):
             self.assertFalse(self.api._ahasend_delete("/webhooks/wh-1"))
+
+    def test_delete_without_scope(self):
+        answer = json_response({"message": "Forbidden"}, status=403)
+        with patch(REQUEST, return_value=answer), self.assertRaises(AhaSendError) as e:
+            self.api._ahasend_delete("/webhooks/wh-1")
+        self.assertEqual(e.exception.status, 403)
+        self.assertIn("webhooks:delete:all", e.exception.args[0])
+        self.assertIn(
+            "delete the webhook in the AhaSend dashboard", e.exception.args[0]
+        )
 
     def test_delete_error(self):
         answer = json_response({"message": "Server error"}, status=500)

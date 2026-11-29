@@ -33,16 +33,27 @@ AhaSendParameters = namedtuple(
 )
 
 
+# The resources whose scopes end in :all or :{domain}
+DOMAIN_SCOPED_RESOURCES = ("messages", "routes", "smtp-credentials", "webhooks")
+# The scope action of each HTTP method
+SCOPE_ACTIONS = {"GET": "read", "DELETE": "delete"}
+
+
 class AhaSendError(UserError):
     """An error answer of the AhaSend API.
 
     ``status`` is the HTTP status of the answer, so a caller can treat one
-    status differently: a 404 on a delete, for example.
+    status differently: a 404 on a delete, for example. ``detail`` is the
+    message AhaSend gave.
+
+    The web client shows the error like a UserError: the module registers
+    this class with its error dialogs (static/src/js/ahasend_error.js).
     """
 
-    def __init__(self, message, status):
+    def __init__(self, message, status, detail=""):
         super().__init__(message)
         self.status = status
+        self.detail = detail
 
 
 class AhaSendApi(models.AbstractModel):
@@ -140,16 +151,62 @@ class AhaSendApi(models.AbstractModel):
             except ValueError:
                 message = response.text
             raise AhaSendError(
-                self.env._(
-                    "AhaSend answered %(status)s: %(message)s",
-                    status=response.status_code,
-                    message=message,
+                self._ahasend_error_message(
+                    method, path, response.status_code, message
                 ),
                 response.status_code,
+                message,
             )
         if not response.content:
             return {}
         return response.json()
+
+    @api.model
+    def _ahasend_scope(self, method, path):
+        """Return the API key scope that a call needs, or False when unknown.
+
+        :param path: path after ``/v2/accounts/{account_id}``
+        """
+        resource = path.strip("/").split("/")[0]
+        action = SCOPE_ACTIONS.get(method.upper(), "write")
+        if not resource:
+            return "accounts:read" if action == "read" else False
+        if resource in DOMAIN_SCOPED_RESOURCES:
+            return f"{resource}:{action}:all"
+        if resource == "domains":
+            return "domains:delete:all" if action == "delete" else f"domains:{action}"
+        if resource == "suppressions":
+            return f"suppressions:{action}"
+        return False
+
+    @api.model
+    def _ahasend_error_message(self, method, path, status, message):
+        """Explain an error answer of AhaSend in words an administrator acts on."""
+        if status == 401:
+            return self.env._(
+                "AhaSend does not accept the API key. Check the account ID and "
+                "the secret key in the AhaSend settings."
+            )
+        if status == 403:
+            scope = self._ahasend_scope(method, path)
+            if scope:
+                return self.env._(
+                    "The AhaSend API key may not do this: it needs the %(scope)s "
+                    "permission. Edit the key in the AhaSend dashboard, under "
+                    "Account Settings, API Keys, and add the permission.",
+                    scope=scope,
+                )
+            return self.env._(
+                "The AhaSend API key may not do this (%(message)s). Check its "
+                "permissions in the AhaSend dashboard, under Account Settings, "
+                "API Keys.",
+                message=message,
+            )
+        return self.env._(
+            "AhaSend answered %(status)s: %(message)s",
+            status=status,
+            message=message,
+        )
 
     @api.model
     def _ahasend_delete(self, path):
@@ -160,6 +217,25 @@ class AhaSendApi(models.AbstractModel):
         try:
             self._ahasend_request("DELETE", path)
         except AhaSendError as error:
+            if error.status == 403:
+                objects = {
+                    "webhooks": self.env._("the webhook"),
+                    "routes": self.env._("the route"),
+                    "smtp-credentials": self.env._("the SMTP credential"),
+                }
+                raise AhaSendError(
+                    self.env._(
+                        "%(message)s Or delete %(object)s in the AhaSend "
+                        "dashboard yourself and click the button again: Odoo "
+                        "counts one that is gone as deleted.",
+                        message=error.args[0],
+                        object=objects.get(
+                            path.strip("/").split("/")[0], self.env._("it")
+                        ),
+                    ),
+                    error.status,
+                    error.detail,
+                ) from error
             if error.status != 404:
                 raise
             return False

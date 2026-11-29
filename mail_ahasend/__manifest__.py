@@ -16,4 +16,9 @@
     "data": [
         "wizards/res_config_settings_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "mail_ahasend/static/src/js/ahasend_error.js",
+        ],
+    },
 }
