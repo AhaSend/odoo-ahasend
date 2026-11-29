@@ -15,6 +15,7 @@
                 <setting
                     id="mail_inbound_ahasend"
                     string="AhaSend inbound email"
+                    documentation="https://ahasend.com/docs/guides/odoo#inbound-email"
                     help="Receive email for Odoo's aliases from AhaSend, without a mail server to poll."
                     invisible="not mail_ahasend_enabled"
                 >

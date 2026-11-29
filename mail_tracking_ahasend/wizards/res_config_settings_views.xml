@@ -17,6 +17,7 @@
                 <setting
                     id="mail_tracking_ahasend"
                     string="AhaSend delivery tracking"
+                    documentation="https://ahasend.com/docs/guides/odoo#delivery-tracking"
                     help="Delivery, bounce, open and click events in Odoo's mail tracking."
                     invisible="not mail_ahasend_enabled"
                 >
@@ -120,6 +121,7 @@
                 <setting
                     id="mail_ahasend_toolbox"
                     string="AhaSend toolbox"
+                    documentation="https://ahasend.com/docs/guides/odoo#sync-from-ahasend"
                     help="Actions you run when you need them."
                     invisible="not mail_ahasend_enabled"
                 >
