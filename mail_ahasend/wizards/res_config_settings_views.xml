@@ -14,7 +14,7 @@
                         id="mail_ahasend"
                         string="Use AhaSend"
                         help="Send, track, receive and test email through your AhaSend account."
-                        documentation="https://ahasend.com/docs/guides/odoo"
+                        documentation="https://ahasend.com/docs/guides/odoo#connect-your-account"
                     >
                         <field name="mail_ahasend_enabled" />
                         <field name="mail_ahasend_url_is_public" invisible="1" />
@@ -100,6 +100,7 @@
                 <setting
                     id="mail_ahasend_sending"
                     string="AhaSend sending"
+                    documentation="https://ahasend.com/docs/guides/odoo#send-odoos-email-through-ahasend"
                     help="Send the email of Odoo from your sending domain through AhaSend."
                     invisible="not mail_ahasend_enabled"
                 >

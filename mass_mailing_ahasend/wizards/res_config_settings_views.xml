@@ -16,7 +16,7 @@
                     id="mass_mailing_ahasend"
                     string="Email Marketing through AhaSend"
                     help="Send your mailings from a marketing domain of their own in AhaSend, apart from your other email."
-                    documentation="https://ahasend.com/docs/guides/odoo"
+                    documentation="https://ahasend.com/docs/guides/odoo#email-marketing"
                 >
                     <field name="mass_mailing_ahasend_credential_id" invisible="1" />
                     <field name="mass_mailing_ahasend_is_default" invisible="1" />
