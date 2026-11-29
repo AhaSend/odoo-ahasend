@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 20:31+0000\n"
-"PO-Revision-Date: 2026-11-28 20:31+0000\n"
+"POT-Creation-Date: 2026-11-29 18:36+0000\n"
+"PO-Revision-Date: 2026-11-29 18:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,7 +26,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
 msgid ""
 "<i class=\"fa fa-flask\" title=\"Sandbox\"/> This database is a\n"
-"                            neutralized copy: its email goes to the AhaSend sandbox."
+"                            test copy (Odoo neutralized it): its email goes to the\n"
+"                            AhaSend sandbox, not to the recipients."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -37,7 +38,12 @@ msgstr ""
 #. module: mail_sandbox_ahasend
 #. odoo-python
 #: code:addons/mail_sandbox_ahasend/wizards/res_config_settings.py:0
-msgid "A sandbox credential is already set. Clear it first."
+msgid "A sandbox login is already set. Remove it first."
+msgstr ""
+
+#. module: mail_sandbox_ahasend
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
+msgid "AhaSend for test databases"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -56,32 +62,27 @@ msgid "AhaSend sandbox mode"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid "AhaSend test copies"
-msgstr ""
-
-#. module: mail_sandbox_ahasend
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend.field_res_config_settings__mail_sandbox_ahasend_is_forced
 msgid "All email goes to the AhaSend sandbox"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model:ir.model.fields.selection,name:mail_sandbox_ahasend.selection__res_config_settings__mail_sandbox_ahasend_mode__always
-msgid "Always: this database too"
+msgid "Always: this database too, nothing is delivered"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model:ir.model.fields,help:mail_sandbox_ahasend.field_res_config_settings__mail_sandbox_ahasend_mode
 msgid ""
-"Automatic sends email to the AhaSend sandbox only in a neutralized copy of "
-"this database. Always also sends all email of this database to the sandbox, "
-"for example to test before a go-live: nothing is delivered until you set it "
-"back to Automatic."
+"Automatic sends email to the AhaSend sandbox only from a copy of this "
+"database that Odoo neutralized. Always also sends all email of this database"
+" to the sandbox, for example to test before a go-live: nothing is delivered "
+"until you set it back to Automatic."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model:ir.model.fields.selection,name:mail_sandbox_ahasend.selection__res_config_settings__mail_sandbox_ahasend_mode__auto
-msgid "Automatic: only neutralized copies"
+msgid "Automatic: only from copies of this database"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -91,18 +92,23 @@ msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid "Create sandbox credential"
-msgstr ""
-
-#. module: mail_sandbox_ahasend
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid "Disconnect test copies"
+msgid ""
+"Creates a sandbox login in AhaSend, which can\n"
+"                                never deliver email, for the copies of this\n"
+"                                database. This database keeps sending its email\n"
+"                                as it does now."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend.field_ir_mail_server__display_name
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend.field_res_config_settings__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: mail_sandbox_ahasend
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend/wizards/res_config_settings.py:0
+msgid "Fill in the username and password of the sandbox login."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -118,22 +124,10 @@ msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid "Manual credential setup"
-msgstr ""
-
-#. module: mail_sandbox_ahasend
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
 msgid ""
-"Neutralized copies of this database send their email to the AhaSend sandbox,"
-" where you can view it. Nothing is delivered."
-msgstr ""
-
-#. module: mail_sandbox_ahasend
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid ""
-"Only needed when you create the sandbox credential\n"
-"                                in the AhaSend dashboard yourself, or to fill it in\n"
-"                                in a copy."
+"Only needed when you created an SMTP credential\n"
+"                                with Sandbox turned on in the AhaSend dashboard\n"
+"                                yourself, or to fill it in in a copy."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -143,28 +137,30 @@ msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid ""
-"Safe to click: the email of this database keeps\n"
-"                                going out as it does now."
+msgid "Remove the sandbox login"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
-msgid "Sandbox mode"
+msgid "Sandbox login, set up by hand"
+msgstr ""
+
+#. module: mail_sandbox_ahasend
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
+msgid "Send to the sandbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
+msgid "Set up test databases"
 msgstr ""
 
 #. module: mail_sandbox_ahasend
 #. odoo-python
 #: code:addons/mail_sandbox_ahasend/wizards/res_config_settings.py:0
 msgid ""
-"Set the sandbox credential before you send all email of this database to the"
-" AhaSend sandbox."
-msgstr ""
-
-#. module: mail_sandbox_ahasend
-#. odoo-python
-#: code:addons/mail_sandbox_ahasend/wizards/res_config_settings.py:0
-msgid "Set the username and password of the sandbox credential."
+"Set up the sandbox login before you send all email of this database to the "
+"AhaSend sandbox."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -190,10 +186,10 @@ msgstr ""
 #. module: mail_sandbox_ahasend
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
 msgid ""
-"This removes the sandbox username and password from Odoo. Copies made from "
-"now on send no email at all, and the sandbox mode goes back to Automatic. "
-"The credential stays in your AhaSend account; you can delete it on the "
-"credentials page of the dashboard."
+"This removes the sandbox login from Odoo. Copies made from now on send no "
+"email at all, as with Odoo's own neutralization, and Send to the sandbox "
+"goes back to Automatic. The login stays in your AhaSend account as an SMTP "
+"credential; you can delete it on the SMTP credentials page of the dashboard."
 msgstr ""
 
 #. module: mail_sandbox_ahasend
@@ -211,4 +207,12 @@ msgstr ""
 msgid ""
 "Username of an AhaSend SMTP credential in sandbox mode. Copies of this "
 "database send their email with it."
+msgstr ""
+
+#. module: mail_sandbox_ahasend
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend.res_config_settings_view_form
+msgid ""
+"When you copy this database to test something, the copy sends its email to "
+"the AhaSend sandbox instead of your customers. You read it in the AhaSend "
+"dashboard; nothing is delivered."
 msgstr ""

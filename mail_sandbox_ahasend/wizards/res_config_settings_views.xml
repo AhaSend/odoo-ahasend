@@ -14,8 +14,9 @@
             <xpath expr="//setting[@id='mail_ahasend']" position="after">
                 <setting
                     id="mail_sandbox_ahasend"
-                    string="AhaSend test copies"
-                    help="Neutralized copies of this database send their email to the AhaSend sandbox, where you can view it. Nothing is delivered."
+                    string="AhaSend for test databases"
+                    documentation="https://ahasend.com/docs/guides/odoo#test-copies"
+                    help="When you copy this database to test something, the copy sends its email to the AhaSend sandbox instead of your customers. You read it in the AhaSend dashboard; nothing is delivered."
                     invisible="not mail_ahasend_enabled"
                 >
                     <field name="mail_sandbox_ahasend_is_copy" invisible="1" />
@@ -26,13 +27,15 @@
                                 type="object"
                                 name="action_ahasend_create_sandbox_credential"
                                 noSaveDialog="true"
-                                string="Create sandbox credential"
+                                string="Set up test databases"
                                 icon="oi-arrow-right"
                                 class="btn-link"
                             />
                             <div class="text-muted">
-                                Safe to click: the email of this database keeps
-                                going out as it does now.
+                                Creates a sandbox login in AhaSend, which can
+                                never deliver email, for the copies of this
+                                database. This database keeps sending its email
+                                as it does now.
                             </div>
                         </div>
                         <div
@@ -41,7 +44,7 @@
                         >
                             <label
                                 for="mail_sandbox_ahasend_mode"
-                                string="Sandbox mode"
+                                string="Send to the sandbox"
                                 class="col-lg-4 o_light_label"
                             />
                             <field
@@ -64,10 +67,10 @@
                             <button
                                 type="object"
                                 name="action_ahasend_clear_sandbox_credential"
-                                string="Disconnect test copies"
+                                string="Remove the sandbox login"
                                 icon="oi-arrow-right"
                                 class="btn-link"
-                                confirm="This removes the sandbox username and password from Odoo. Copies made from now on send no email at all, and the sandbox mode goes back to Automatic. The credential stays in your AhaSend account; you can delete it on the credentials page of the dashboard."
+                                confirm="This removes the sandbox login from Odoo. Copies made from now on send no email at all, as with Odoo's own neutralization, and Send to the sandbox goes back to Automatic. The login stays in your AhaSend account as an SMTP credential; you can delete it on the SMTP credentials page of the dashboard."
                             />
                         </div>
                         <div
@@ -75,7 +78,8 @@
                             invisible="not mail_sandbox_ahasend_is_copy"
                         >
                             <i class="fa fa-flask" title="Sandbox" /> This database is a
-                            neutralized copy: its email goes to the AhaSend sandbox.
+                            test copy (Odoo neutralized it): its email goes to the
+                            AhaSend sandbox, not to the recipients.
                         </div>
                         <div
                             class="mt8"
@@ -98,11 +102,11 @@
                             />
                         </div>
                         <div class="mt16" groups="base.group_no_one">
-                            <div class="o_form_label">Manual credential setup</div>
+                            <div class="o_form_label">Sandbox login, set up by hand</div>
                             <div class="text-muted">
-                                Only needed when you create the sandbox credential
-                                in the AhaSend dashboard yourself, or to fill it in
-                                in a copy.
+                                Only needed when you created an SMTP credential
+                                with Sandbox turned on in the AhaSend dashboard
+                                yourself, or to fill it in in a copy.
                             </div>
                             <div class="row mt8">
                                 <label

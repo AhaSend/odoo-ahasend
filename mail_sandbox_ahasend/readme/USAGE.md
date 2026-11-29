@@ -9,5 +9,5 @@ that waits in the queue is sent when you run *Mail: Email Queue
 Manager* by hand, or send the email from *Settings \> Technical \>
 Emails*.
 
-In the copy, the *AhaSend test copies* box of the email settings has a link to the
+In the copy, the *AhaSend for test databases* box of the email settings has a link to the
 messages in the AhaSend dashboard.
