@@ -256,6 +256,25 @@ class TestAhaSendInbound(BaseCommon):
         self.assertFalse(icp.get_param("ahasend.route_id"))
         self.assertFalse(icp.get_param("ahasend.route_secret"))
 
+    def test_connect_domain_not_in_account(self):
+        self.env["ir.config_parameter"].sudo().set_param(
+            "ahasend.webhooks_base_url", "https://odoo.example.com"
+        )
+        settings = self.env["res.config.settings"].create(
+            {"mail_inbound_ahasend_domain": "odoo.example.com"}
+        )
+        answer = json_response({"message": "domain not found"}, status=400)
+        with (
+            patch(REQUEST, return_value=answer),
+            self.assertRaisesRegex(
+                UserError, "odoo.example.com is not a domain of your AhaSend account"
+            ),
+        ):
+            settings.action_ahasend_connect_inbound()
+        self.assertFalse(
+            self.env["ir.config_parameter"].sudo().get_param("ahasend.route_id")
+        )
+
     def test_connect_needs_https(self):
         self.env["ir.config_parameter"].sudo().set_param(
             "ahasend.webhooks_base_url", "http://localhost:8069"
