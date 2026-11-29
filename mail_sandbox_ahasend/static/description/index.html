@@ -412,7 +412,7 @@ credential from Odoo, the API key needs the scope
 <tt class="docutils literal"><span class="pre">smtp-credentials:write:all</span></tt>, or
 <tt class="docutils literal"><span class="pre">smtp-credentials:write:{domain}</span></tt> for the sending domain.</li>
 <li>In the production database, in the <em>AhaSend for test databases</em> box,
-click <em>Set up test databases</em>. Odoo creates an SMTP credential in
+click <em>Turn on for test copies</em>. Odoo creates an SMTP credential in
 sandbox mode in AhaSend, limited to the sending domain when one is
 set, and stores its username and password. This changes nothing for
 the email of the production database: it keeps going out through its
@@ -420,25 +420,26 @@ own mail servers.</li>
 </ol>
 <p>To use a credential that you created in the AhaSend dashboard instead,
 turn on <em>Sandbox</em> for it, turn on developer mode in Odoo and fill in its
-username and password under <em>Sandbox login, set up by hand</em> in the same
-box.</p>
+username and password under <em>Test-only login, set up by hand</em> in the
+same box.</p>
 <p>From then on, neutralizing a copy of the database, for example with
 <tt class="docutils literal"><span class="pre">odoo-bin</span> neutralize</tt>, sets up the <em>AhaSend sandbox</em> mail server in
 the copy.</p>
 <p>For a copy that was neutralized before the credential was set, turn on
-developer mode in the copy, fill in the credential under <em>Sandbox login,
-set up by hand</em> and click <em>Use the AhaSend sandbox</em>.</p>
+developer mode in the copy, fill in the credential under <em>Test-only
+login, set up by hand</em> and click <em>Use the AhaSend test inbox</em>.</p>
 <p>To send all email of a database that is no neutralized copy to the
-sandbox too, for example to test before a go-live, set <em>Send to the
-sandbox</em> to <em>Always</em> in the same box. Odoo then sends every email
-through the <em>AhaSend sandbox</em> mail server, whatever mail server it would
-have used, and nothing is delivered. Set it back to <em>Automatic</em> to send
-email normally again. The system parameter <tt class="docutils literal">ahasend.sandbox_mode</tt>
-holds the mode.</p>
-<p><em>Remove the sandbox login</em> removes the username and password from Odoo,
-so that copies made from then on send no email at all, as with Odoo’s
-own neutralization, and sets <em>Send to the sandbox</em> back to <em>Automatic</em>.
-The credential stays in the AhaSend account, where you can delete it.</p>
+sandbox too, for example to test before a go-live, set <em>Send to the test
+inbox</em> to <em>Always</em> in the same box. Odoo then sends every email through
+the <em>AhaSend sandbox</em> mail server, whatever mail server it would have
+used, and nothing is delivered. Set it back to <em>Automatic</em> to send email
+normally again. The system parameter <tt class="docutils literal">ahasend.sandbox_mode</tt> holds the
+mode.</p>
+<p><em>Remove the test-only login</em> removes the username and password from
+Odoo, so that copies made from then on send no email at all, as with
+Odoo’s own neutralization, and sets <em>Send to the test inbox</em> back to
+<em>Automatic</em>. The credential stays in the AhaSend account, where you can
+delete it.</p>
 </div>
 <div class="section" id="usage">
 <h1><a class="toc-backref" href="#toc-entry-2">Usage</a></h1>

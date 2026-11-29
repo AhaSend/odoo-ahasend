@@ -27,10 +27,10 @@ class ResConfigSettings(models.TransientModel):
         ],
         string="AhaSend sandbox mode",
         config_parameter="ahasend.sandbox_mode",
-        help="Automatic sends email to the AhaSend sandbox only from a copy "
-        "of this database that Odoo neutralized. Always also sends all email of "
-        "this database to the sandbox, for example to test before a go-live: "
-        "nothing is delivered until you set it back to Automatic.",
+        help="Automatic sends email to the test inbox in AhaSend only from a "
+        "copy of this database that Odoo neutralized. Always also sends all "
+        "email of this database to the test inbox, for example to test before "
+        "a go-live: nothing is delivered until you set it back to Automatic.",
     )
     mail_sandbox_ahasend_is_copy = fields.Boolean(
         string="This database is a neutralized copy",
@@ -64,8 +64,8 @@ class ResConfigSettings(models.TransientModel):
             ):
                 raise UserError(
                     self.env._(
-                        "Set up the sandbox login before you send all email "
-                        "of this database to the AhaSend sandbox."
+                        "Turn on test copies before you send all email of "
+                        "this database to the test inbox in AhaSend."
                     )
                 )
         res = super().set_values()
@@ -79,7 +79,7 @@ class ResConfigSettings(models.TransientModel):
         icp = self.env["ir.config_parameter"].sudo()
         if icp.get_param("ahasend.sandbox_smtp_user"):
             raise UserError(
-                self.env._("A sandbox login is already set. Remove it first.")
+                self.env._("A test-only login is already set. Remove it first.")
             )
         api_helper = self.env["ahasend.api"]
         domains = api_helper._ahasend_domains()
@@ -121,6 +121,6 @@ class ResConfigSettings(models.TransientModel):
             )
         if not mail_servers._ahasend_sandbox_server_setup():
             raise UserError(
-                self.env._("Fill in the username and password of the sandbox login.")
+                self.env._("Fill in the username and password of the test-only login.")
             )
         return {"type": "ir.actions.client", "tag": "reload"}
