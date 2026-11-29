@@ -100,7 +100,7 @@
                 <setting
                     id="mail_ahasend_sending"
                     string="AhaSend sending"
-                    documentation="https://ahasend.com/docs/guides/odoo#send-odoos-email-through-ahasend"
+                    documentation="https://ahasend.com/docs/guides/odoo#send-odoo%E2%80%99s-email-through-ahasend"
                     help="Send the email of Odoo from your sending domain through AhaSend."
                     invisible="not mail_ahasend_enabled"
                 >
