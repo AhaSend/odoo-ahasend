@@ -6,6 +6,8 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.mail_ahasend.models.ahasend_api import AhaSendError
+
 _logger = logging.getLogger(__name__)
 
 ROUTE_PATH = "/mail/inbound/ahasend"
@@ -93,7 +95,22 @@ class ResConfigSettings(models.TransientModel):
             "strip_replies": False,
             "enabled": True,
         }
-        route = api_helper._ahasend_request("POST", "/routes", json=body)
+        try:
+            route = api_helper._ahasend_request("POST", "/routes", json=body)
+        except AhaSendError as error:
+            # AhaSend only routes the email of a domain in the account
+            if error.status in (400, 404) and "domain" in error.detail.lower():
+                raise UserError(
+                    self.env._(
+                        "%(domain)s is not a domain of your AhaSend account. Add "
+                        "it in the AhaSend dashboard under Domains and point its "
+                        "MX record to AhaSend. Then click Connect inbound email "
+                        "again. Or change the inbound domain to a domain that "
+                        "is in your account.",
+                        domain=domain,
+                    )
+                ) from error
+            raise
         icp.set_param("ahasend.route_id", route.get("id"))
         icp.set_param("ahasend.route_secret", route.get("secret"))
         _logger.info("AhaSend: created route %s for %s", route.get("id"), domain)
