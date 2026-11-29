@@ -22,13 +22,13 @@ class ResConfigSettings(models.TransientModel):
     )
     mail_sandbox_ahasend_mode = fields.Selection(
         selection=[
-            (SANDBOX_MODE_AUTO, "Automatic: only neutralized copies"),
-            (SANDBOX_MODE_ALWAYS, "Always: this database too"),
+            (SANDBOX_MODE_AUTO, "Automatic: only from copies of this database"),
+            (SANDBOX_MODE_ALWAYS, "Always: this database too, nothing is delivered"),
         ],
         string="AhaSend sandbox mode",
         config_parameter="ahasend.sandbox_mode",
-        help="Automatic sends email to the AhaSend sandbox only in a "
-        "neutralized copy of this database. Always also sends all email of "
+        help="Automatic sends email to the AhaSend sandbox only from a copy "
+        "of this database that Odoo neutralized. Always also sends all email of "
         "this database to the sandbox, for example to test before a go-live: "
         "nothing is delivered until you set it back to Automatic.",
     )
@@ -64,7 +64,7 @@ class ResConfigSettings(models.TransientModel):
             ):
                 raise UserError(
                     self.env._(
-                        "Set the sandbox credential before you send all email "
+                        "Set up the sandbox login before you send all email "
                         "of this database to the AhaSend sandbox."
                     )
                 )
@@ -79,7 +79,7 @@ class ResConfigSettings(models.TransientModel):
         icp = self.env["ir.config_parameter"].sudo()
         if icp.get_param("ahasend.sandbox_smtp_user"):
             raise UserError(
-                self.env._("A sandbox credential is already set. Clear it first.")
+                self.env._("A sandbox login is already set. Remove it first.")
             )
         api_helper = self.env["ahasend.api"]
         domains = api_helper._ahasend_domains()
@@ -121,6 +121,6 @@ class ResConfigSettings(models.TransientModel):
             )
         if not mail_servers._ahasend_sandbox_server_setup():
             raise UserError(
-                self.env._("Set the username and password of the sandbox credential.")
+                self.env._("Fill in the username and password of the sandbox login.")
             )
         return {"type": "ir.actions.client", "tag": "reload"}
