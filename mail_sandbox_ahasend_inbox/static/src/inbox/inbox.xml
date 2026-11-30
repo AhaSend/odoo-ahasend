@@ -49,6 +49,39 @@
                     t-on-click="deleteAll"
                     t-att-disabled="!state.total"
                 ><i class="fa fa-trash" /> Delete all</button>
+                <button
+                    class="btn btn-secondary text-nowrap"
+                    t-on-click="toggleTestForm"
+                    t-att-disabled="!state.available"
+                    title="Send a test email through the AhaSend sandbox of this database"
+                ><i class="fa fa-paper-plane" /> Send test email</button>
+            </div>
+            <div
+                t-if="state.testOpen"
+                class="d-flex align-items-center gap-2 px-2 py-2 border-bottom o_ahasend_inbox_test"
+            >
+                <span class="text-nowrap">Send a test email to</span>
+                <input
+                    type="email"
+                    class="form-control form-control-sm"
+                    t-model="state.testTo"
+                    t-on-keydown="onTestKeydown"
+                    placeholder="name@example.com"
+                />
+                <button
+                    class="btn btn-sm btn-primary text-nowrap"
+                    t-on-click="sendTest"
+                    t-att-disabled="state.testSending"
+                ><i
+                    t-attf-class="fa {{ state.testSending ? 'fa-spinner fa-spin' : 'fa-paper-plane' }}"
+                /> Send</button>
+                <button
+                    class="btn btn-sm btn-link text-nowrap"
+                    t-on-click="toggleTestForm"
+                >Cancel</button>
+                <span class="text-muted small">
+                    It goes to the AhaSend sandbox and is never delivered.
+                </span>
             </div>
             <div t-if="!state.available" class="alert alert-warning m-2" role="alert">
                 <i class="fa fa-info-circle me-1" />

@@ -3,6 +3,15 @@ AhaSend when you open it, when you click *Refresh*, and every 20
 seconds while Odoo is open in a browser. A test copy runs no scheduled
 actions, so it loads email only while someone has Odoo open.
 
+*Send test email* sends a test email through the AhaSend sandbox of the
+copy, to an address you choose: it shows up in the test inbox after a
+few seconds and is never delivered. It only works in a database whose
+email goes to the sandbox mail server.
+
+The test inbox only keeps sandbox email: an email that AhaSend lists
+with another status, such as one delivered for real, stays out, also
+when it carries the tag of the copy.
+
 The search box takes words, which search the subject, the addresses and
 the text, and these filters: `from:`, `to:`, `subject:`, `tag:`,
 `status:`, `is:read`, `is:unread`, `has:attachment`, and `before:` and

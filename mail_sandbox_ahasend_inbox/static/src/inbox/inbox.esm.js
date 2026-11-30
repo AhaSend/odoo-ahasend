@@ -6,6 +6,7 @@
 import {Component, onWillStart, onWillUnmount, useState} from "@odoo/owl";
 import {deserializeDateTime, formatDateTime} from "@web/core/l10n/dates";
 import {_t} from "@web/core/l10n/translation";
+import {browser} from "@web/core/browser/browser";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
 
@@ -57,6 +58,9 @@ export class AhaSendInbox extends Component {
             htmlCheck: null,
             openWarning: null,
             tagInput: "",
+            testOpen: false,
+            testTo: "",
+            testSending: false,
         });
         this.onNewEmail = () => this.reload();
         onWillStart(async () => {
@@ -66,6 +70,7 @@ export class AhaSendInbox extends Component {
                 reason: info.reason,
                 keepDays: info.keep_days,
                 tag: info.tag,
+                testTo: info.user_email,
             });
             if (info.available) {
                 await this.sync(false);
@@ -73,9 +78,11 @@ export class AhaSendInbox extends Component {
             await this.load();
         });
         this.env.bus.addEventListener(NEW_EMAIL_EVENT, this.onNewEmail);
-        onWillUnmount(() =>
-            this.env.bus.removeEventListener(NEW_EMAIL_EVENT, this.onNewEmail)
-        );
+        this.timers = [];
+        onWillUnmount(() => {
+            this.env.bus.removeEventListener(NEW_EMAIL_EVENT, this.onNewEmail);
+            this.timers.forEach((timer) => browser.clearTimeout(timer));
+        });
     }
 
     // List
@@ -129,6 +136,41 @@ export class AhaSendInbox extends Component {
         await this.load();
     }
 
+    // Test email
+
+    toggleTestForm() {
+        this.state.testOpen = !this.state.testOpen;
+    }
+
+    onTestKeydown(ev) {
+        if (ev.key === "Enter") {
+            this.sendTest();
+        }
+    }
+
+    async sendTest() {
+        this.state.testSending = true;
+        try {
+            const recipient = await this.orm.call(MODEL, "inbox_send_test", [], {
+                email_to: this.state.testTo,
+            });
+            this.state.testOpen = false;
+            this.notification.add(
+                _t(
+                    "Test email sent to %s. It shows up here in a few seconds.",
+                    recipient
+                ),
+                {type: "success"}
+            );
+        } finally {
+            this.state.testSending = false;
+        }
+        // AhaSend lists a new email after a few seconds
+        for (const delay of [3000, 8000, 15000]) {
+            this.timers.push(browser.setTimeout(() => this.onRefresh(), delay));
+        }
+    }
+
     onSearchKeydown(ev) {
         if (ev.key === "Enter") {
             this.state.query = ev.target.value;
@@ -168,6 +210,12 @@ export class AhaSendInbox extends Component {
             show_images: this.state.showImages,
         });
         if (this.state.selected !== id) {
+            return;
+        }
+        if (message.removed) {
+            this.state.selected = null;
+            this.notification.add(message.reason, {type: "warning"});
+            await this.reload();
             return;
         }
         this.state.message = message;

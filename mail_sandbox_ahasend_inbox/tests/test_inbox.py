@@ -139,6 +139,57 @@ class TestAhaSendInbox(BaseCommon):
         self.assertEqual(self.messages.search_count([]), 1)
         self.assertEqual(message.status, "Sandbox Bounced")
 
+    def test_only_sandbox_email(self):
+        self._sync(
+            [
+                list_item("msg-1"),
+                list_item("msg-2", status="Delivered"),
+                list_item("msg-3", status="Bounced"),
+            ]
+        )
+        self.assertEqual(self.messages.search([]).mapped("ahasend_id"), ["msg-1"])
+        # A message that AhaSend no longer lists as sandbox email is removed
+        self._sync([list_item("msg-1", status="Delivered")])
+        self.assertFalse(self.messages.with_context(active_test=False).search_count([]))
+
+    def test_no_content_of_email_that_is_no_sandbox_email(self):
+        self._sync([list_item()])
+        message = self.messages.search([])
+        message.content_state = "pending"
+        answer = json_response(
+            {"id": "msg-1", "status": "Delivered", "content": raw_email().decode()}
+        )
+        with patch(REQUEST, return_value=answer):
+            result = message.inbox_get()
+        self.assertTrue(result["removed"])
+        self.assertFalse(message.exists())
+
+    def test_send_test_email(self):
+        self.icp.set_param("ahasend.sandbox_smtp_user", "sandbox-user")
+        self.icp.set_param("ahasend.sandbox_smtp_password", "sandbox-password")
+        server = self.env["ir.mail_server"]._ahasend_sandbox_server_setup()
+        recipient = self.messages.inbox_send_test("Tester@Example.org")
+        self.assertEqual(recipient, "tester@example.org")
+        mail = self.env["mail.mail"].search(
+            [("email_to", "=", "tester@example.org")], order="id desc", limit=1
+        )
+        self.assertEqual(mail.mail_server_id, server)
+        # Odoo sends no email in tests, so the email stays outgoing there
+        self.assertNotEqual(mail.state, "exception")
+        self.assertIn(self.env.cr.dbname, mail.subject)
+        with self.assertRaises(UserError):
+            self.messages.inbox_send_test("not an address")
+
+    def test_no_test_email_without_sandbox_server(self):
+        self.env["ir.mail_server"]._ahasend_sandbox_server().active = False
+        with self.assertRaises(UserError):
+            self.messages.inbox_send_test("tester@example.org")
+
+    def test_no_test_email_from_production(self):
+        self.icp.set_param("database.is_neutralized", False)
+        with self.assertRaises(UserError):
+            self.messages.inbox_send_test("tester@example.org")
+
     def test_content_from_parsed_content(self):
         content = {
             "id": "msg-1",
