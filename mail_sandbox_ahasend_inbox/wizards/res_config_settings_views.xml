@@ -43,10 +43,12 @@
                             title="Warning"
                         /> The key can read every email of your sending
                             domain in AhaSend, also the real email of this
-                            database. Anyone with administrator access to a
-                            test copy can read that email there. Limit the key
-                            to the IP addresses of your test servers below, and
-                            give Odoo a sending domain of its own.
+                            database. The test inbox only shows sandbox email,
+                            but anyone with administrator access to a test copy
+                            can take the key and read the other email with it.
+                            Limit the key to the IP addresses of your test
+                            servers below, and give Odoo a sending domain of its
+                            own.
                         </div>
                         <div
                             class="mt8"
