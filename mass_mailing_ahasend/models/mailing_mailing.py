@@ -145,7 +145,7 @@ class MailingMailing(models.Model):
         tries again when it sends.
         """
         try:
-            connection = self.env["ir.mail_server"].connect(mail_server_id=server.id)
+            connection = self.env["ir.mail_server"]._connect__(mail_server_id=server.id)
         except smtplib.SMTPAuthenticationError as error:
             raise UserError(
                 self.env._(

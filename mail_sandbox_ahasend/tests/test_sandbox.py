@@ -10,6 +10,7 @@ from odoo.exceptions import UserError
 from odoo.modules.neutralize import neutralize_database
 from odoo.tests import tagged
 
+from odoo.addons.base.models.ir_mail_server import IrMail_Server
 from odoo.addons.base.tests.common import BaseCommon
 from odoo.addons.mail_ahasend.tests.common import REQUEST, configure, json_response
 
@@ -200,6 +201,15 @@ class TestAhaSendSandbox(BaseCommon):
         self.assertEqual(kwargs["mail_server_id"], self.production_server.id)
         settings = self.env["res.config.settings"].create({})
         self.assertTrue(settings.mail_sandbox_ahasend_is_forced)
+
+    def test_always_connects_to_the_sandbox_server(self):
+        """Odoo's own connection method is the one that is redirected."""
+        sandbox = self._force_sandbox()
+        with patch.object(IrMail_Server, "_connect__", return_value=None) as core:
+            self.env["ir.mail_server"]._connect__(
+                mail_server_id=self.production_server.id
+            )
+        self.assertEqual(core.call_args.kwargs["mail_server_id"], sandbox.id)
 
     def test_always_without_the_server_sends_nothing(self):
         self._force_sandbox().unlink()

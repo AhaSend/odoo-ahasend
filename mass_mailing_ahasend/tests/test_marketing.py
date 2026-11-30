@@ -370,7 +370,7 @@ class TestAhaSendMarketing(MassMailCommon):
         mailing = self._mailing()
         refused = smtplib.SMTPAuthenticationError(535, b"5.7.8 AUTH invalid")
         with (
-            patch.object(type(self.mail_servers), "connect", side_effect=refused),
+            patch.object(type(self.mail_servers), "_connect__", side_effect=refused),
             self.assertRaisesRegex(UserError, "does not accept the login"),
         ):
             self._queue(FakeAhaSend(), mailing)
@@ -380,7 +380,7 @@ class TestAhaSendMarketing(MassMailCommon):
     def test_queue_goes_ahead_when_the_server_cannot_be_reached(self):
         self._connect()
         with patch.object(
-            type(self.mail_servers), "connect", side_effect=OSError("no route")
+            type(self.mail_servers), "_connect__", side_effect=OSError("no route")
         ):
             mailing = self._queue(FakeAhaSend())
         self.assertEqual(mailing.state, "in_queue")

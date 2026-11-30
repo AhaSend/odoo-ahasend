@@ -85,7 +85,7 @@ class IrMailServer(models.Model):
 
     @api.model
     def _ahasend_sandbox_connect_kwargs(self, args, kwargs):
-        """Return the keyword arguments of ``connect`` with the sandbox forced.
+        """Return the keyword arguments of ``_connect__`` with the sandbox forced.
 
         A connection for sending goes to the sandbox server, whatever server
         the caller chose. The connection test of a mail server
@@ -103,9 +103,9 @@ class IrMailServer(models.Model):
             )
         return kwargs
 
-    def connect(self, *args, **kwargs):
+    def _connect__(self, *args, **kwargs):  # noqa: PLW3201
         kwargs = self._ahasend_sandbox_connect_kwargs(args, kwargs)
-        return super().connect(*args, **kwargs)
+        return super()._connect__(*args, **kwargs)
 
     @api.model
     def _ahasend_sandbox_mode_apply(self):
