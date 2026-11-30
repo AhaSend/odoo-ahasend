@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ahasend_inbox_message,ahasend.inbox.message,model_ahasend_inbox_message,group_ahasend_inbox,1,1,0,0
+access_ahasend_inbox_message_system,ahasend.inbox.message system,model_ahasend_inbox_message,base.group_system,1,1,1,1
+access_ahasend_inbox_tag,ahasend.inbox.tag,model_ahasend_inbox_tag,group_ahasend_inbox,1,1,1,0
+access_ahasend_inbox_tag_system,ahasend.inbox.tag system,model_ahasend_inbox_tag,base.group_system,1,1,1,1

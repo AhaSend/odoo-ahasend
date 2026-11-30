@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="action_ahasend_inbox" model="ir.actions.client">
+        <field name="name">Test inbox</field>
+        <field name="tag">ahasend_inbox</field>
+    </record>
+    <!-- Shown only in a database whose email goes to the AhaSend sandbox
+         (models/ir_ui_menu.py) -->
+    <menuitem
+        id="menu_ahasend_inbox_root"
+        name="Test inbox"
+        action="action_ahasend_inbox"
+        web_icon="mail_sandbox_ahasend_inbox,static/description/icon.png"
+        groups="group_ahasend_inbox"
+        sequence="95"
+    />
+</odoo>

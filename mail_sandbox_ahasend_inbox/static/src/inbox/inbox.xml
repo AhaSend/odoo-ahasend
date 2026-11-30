@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="mail_sandbox_ahasend_inbox.Inbox">
+        <div class="o_action o_ahasend_inbox d-flex flex-column h-100">
+            <div
+                class="o_ahasend_inbox_toolbar d-flex align-items-center gap-2 p-2 border-bottom"
+            >
+                <h4 class="m-0 me-2 text-nowrap"><i
+                    class="fa fa-flask me-1"
+                /> Test inbox</h4>
+                <div class="input-group o_ahasend_inbox_search">
+                    <span class="input-group-text">
+                        <i class="fa fa-search" />
+                    </span>
+                    <input
+                        type="search"
+                        class="form-control"
+                        t-att-value="state.query"
+                        t-on-keydown="onSearchKeydown"
+                        placeholder="Search, or from: to: subject: tag: is:unread has:attachment after:2026-11-30"
+                        title="Words search the subject, the addresses and the text. Quote a phrase with &quot;. Filters: from:, to:, subject:, tag:, status:, is:read, is:unread, has:attachment, before: and after: with a date (YYYY-MM-DD). Put - before a filter or word to leave it out."
+                    />
+                    <button
+                        t-if="state.query"
+                        class="btn btn-outline-secondary"
+                        t-on-click="clearSearch"
+                        title="Clear the search"
+                    >
+                        <i class="fa fa-times" />
+                    </button>
+                </div>
+                <button
+                    class="btn btn-secondary text-nowrap"
+                    t-on-click="onRefresh"
+                    t-att-disabled="state.syncing or !state.available"
+                    title="Load new email from AhaSend"
+                ><i
+                    t-attf-class="fa fa-refresh {{ state.syncing ? 'fa-spin' : '' }}"
+                /> Refresh</button>
+                <button
+                    class="btn btn-secondary text-nowrap"
+                    t-on-click="markAllRead"
+                    t-att-disabled="!state.unread"
+                ><i class="fa fa-envelope-open-o" /> Mark all read</button>
+                <button
+                    class="btn btn-secondary text-nowrap"
+                    t-on-click="deleteAll"
+                    t-att-disabled="!state.total"
+                ><i class="fa fa-trash" /> Delete all</button>
+            </div>
+            <div t-if="!state.available" class="alert alert-warning m-2" role="alert">
+                <i class="fa fa-info-circle me-1" />
+                <t t-esc="state.reason" />
+            </div>
+            <div class="d-flex flex-grow-1 overflow-hidden">
+                <div class="o_ahasend_inbox_list border-end overflow-auto">
+                    <div class="small text-muted px-3 py-2 border-bottom">
+                        <t t-esc="state.total" /> email<t
+                        t-if="state.total !== 1"
+                    >s</t>,
+                        <t t-esc="state.unread" /> unread
+                        <span
+                        t-if="state.keepDays"
+                        class="float-end"
+                        t-attf-title="Email older than {{ state.keepDays }} days is deleted. Change this in the AhaSend for test databases settings."
+                    >
+                            kept <t t-esc="state.keepDays" /> days
+                        </span>
+                    </div>
+                    <div
+                        t-if="!state.loading and !state.messages.length"
+                        class="text-center text-muted p-4"
+                    >
+                        <i class="fa fa-inbox fa-3x d-block mb-2" />
+                        <t t-if="state.query">No email matches the search.</t>
+                        <t
+                            t-else=""
+                        >No email yet. Email that this database sends shows up here.</t>
+                    </div>
+                    <t t-foreach="state.messages" t-as="item" t-key="item.id">
+                        <div
+                            t-attf-class="o_ahasend_inbox_item px-3 py-2 border-bottom {{ item.id === state.selected ? 'o_selected' : '' }} {{ item.is_read ? '' : 'o_unread' }}"
+                            t-on-click="() => this.open(item.id)"
+                        >
+                            <div class="d-flex justify-content-between gap-2">
+                                <span
+                                    class="text-truncate o_ahasend_inbox_to"
+                                    t-att-title="item.email_from"
+                                >
+                                    <i
+                                        t-if="!item.is_read"
+                                        class="fa fa-circle text-primary me-1 small"
+                                    />
+                                    <t t-esc="item.email_to" />
+                                </span>
+                                <span
+                                    class="text-muted small text-nowrap"
+                                    t-esc="formatDate(item.date)"
+                                />
+                            </div>
+                            <div class="text-truncate o_ahasend_inbox_subject">
+                                <i
+                                    t-if="item.has_attachments"
+                                    class="fa fa-paperclip me-1"
+                                    title="Attachments"
+                                />
+                                <t t-esc="item.subject or '(no subject)'" />
+                            </div>
+                            <div class="d-flex justify-content-between gap-2 small">
+                                <span class="text-muted text-truncate">From <t
+                                    t-esc="item.email_from"
+                                /></span>
+                                <span
+                                    class="text-muted text-nowrap"
+                                    t-esc="formatSize(item.size)"
+                                />
+                            </div>
+                            <div t-if="item.tags.length" class="mt-1">
+                                <t t-foreach="item.tags" t-as="tag" t-key="tag">
+                                    <span
+                                        class="badge rounded-pill text-bg-light border me-1"
+                                        t-esc="tag"
+                                        t-on-click.stop="() => this.searchFor('tag:&quot;' + tag + '&quot;')"
+                                    />
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                    <div
+                        t-if="state.messages.length &lt; state.total"
+                        class="p-2 text-center"
+                    >
+                        <button
+                            class="btn btn-link"
+                            t-on-click="() => this.load(true)"
+                        >Show more</button>
+                    </div>
+                </div>
+                <div
+                    class="o_ahasend_inbox_view flex-grow-1 d-flex flex-column overflow-hidden"
+                >
+                    <div t-if="!state.message" class="text-center text-muted m-auto">
+                        <i class="fa fa-envelope-o fa-3x d-block mb-2" />
+                        Choose an email to read it as the recipient would.
+                    </div>
+                    <t t-else="">
+                        <t t-set="message" t-value="state.message" />
+                        <div class="p-3 border-bottom">
+                            <div
+                                class="d-flex justify-content-between align-items-start gap-2"
+                            >
+                                <h3
+                                    class="m-0"
+                                    t-esc="message.subject or '(no subject)'"
+                                />
+                                <div class="btn-group flex-shrink-0">
+                                    <button
+                                        class="btn btn-sm btn-secondary"
+                                        t-on-click="markUnread"
+                                        title="Mark as unread"
+                                    >
+                                        <i class="fa fa-envelope" />
+                                    </button>
+                                    <a
+                                        class="btn btn-sm btn-secondary"
+                                        t-att-href="emlUrl"
+                                        title="Download the .eml file, to open it in a mail program"
+                                    ><i class="fa fa-download" /> .eml</a>
+                                    <button
+                                        class="btn btn-sm btn-secondary"
+                                        t-on-click="deleteMessage"
+                                        title="Delete"
+                                    >
+                                        <i class="fa fa-trash" />
+                                    </button>
+                                </div>
+                            </div>
+                            <table
+                                class="table table-sm table-borderless mb-0 mt-2 o_ahasend_inbox_meta"
+                            >
+                                <tr>
+                                    <th>From</th>
+                                    <td t-esc="message.email_from" />
+                                </tr>
+                                <tr>
+                                    <th>To</th>
+                                    <td>
+                                        <t t-esc="message.email_to" />
+                                        <a
+                                            t-if="message.partner"
+                                            href="#"
+                                            class="ms-2"
+                                            t-on-click.prevent="openPartner"
+                                        >
+                                            <i class="fa fa-user" />
+                                            <t t-esc="message.partner.name" />
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Date</th>
+                                    <td t-esc="formatDate(message.date)" />
+                                </tr>
+                                <tr t-if="message.record">
+                                    <th>Sent from</th>
+                                    <td>
+                                        <a href="#" t-on-click.prevent="openRecord">
+                                            <t
+                                                t-esc="message.record.name or message.record.model"
+                                            />
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>
+                                        <t t-esc="message.status" />
+                                        <span
+                                            t-if="message.ahasend_tags"
+                                            class="text-muted ms-2"
+                                        >AhaSend tags: <t
+                                            t-esc="message.ahasend_tags"
+                                        /></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Tags</th>
+                                    <td>
+                                        <input
+                                            class="form-control form-control-sm o_ahasend_inbox_tags"
+                                            t-model="state.tagInput"
+                                            t-on-blur="saveTags"
+                                            t-on-keydown="onTagKeydown"
+                                            placeholder="Add tags, separated by commas"
+                                        />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div
+                            t-if="message.content_state === 'expired'"
+                            class="alert alert-warning m-3"
+                        >
+                            AhaSend no longer keeps the content of this email: it keeps it for a few days to a month, depending on the plan. The test inbox loads the content when the email arrives, while Odoo is open.
+                        </div>
+                        <ul class="nav nav-tabs px-3 pt-2">
+                            <t
+                                t-foreach="[
+                                ['html', 'HTML'],
+                                ['text', 'Text'],
+                                ['headers', 'Headers'],
+                                ['source', 'Source'],
+                                ['attachments', 'Attachments'],
+                                ['links', 'Link check'],
+                                ['check', 'HTML check'],
+                            ]"
+                                t-as="tab"
+                                t-key="tab[0]"
+                            >
+                                <li class="nav-item">
+                                    <a
+                                        href="#"
+                                        t-attf-class="nav-link {{ state.tab === tab[0] ? 'active' : '' }}"
+                                        t-on-click.prevent="() => this.setTab(tab[0])"
+                                    >
+                                        <t t-esc="tab[1]" />
+                                        <span
+                                            t-if="tab[0] === 'attachments' and message.attachments.length"
+                                            class="badge text-bg-secondary ms-1"
+                                            t-esc="message.attachments.length"
+                                        />
+                                        <span
+                                            t-if="tab[0] === 'links' and state.links and state.links.errors"
+                                            class="badge text-bg-danger ms-1"
+                                            t-esc="state.links.errors"
+                                        />
+                                        <span
+                                            t-if="tab[0] === 'check' and state.htmlCheck and state.htmlCheck.warnings"
+                                            class="badge text-bg-warning ms-1"
+                                            t-esc="percent(state.htmlCheck.supported)"
+                                        />
+                                    </a>
+                                </li>
+                            </t>
+                        </ul>
+                        <div class="flex-grow-1 overflow-auto o_ahasend_inbox_tab">
+                            <t t-if="state.tab === 'html'">
+                                <div
+                                    class="d-flex align-items-center gap-2 px-3 py-2 border-bottom small"
+                                >
+                                    <div class="btn-group btn-group-sm">
+                                        <t
+                                            t-foreach="[['desktop', 'fa-desktop', 'Desktop'], ['tablet', 'fa-tablet', 'Tablet'], ['mobile', 'fa-mobile', 'Phone']]"
+                                            t-as="size"
+                                            t-key="size[0]"
+                                        >
+                                            <button
+                                                t-attf-class="btn {{ state.width === size[0] ? 'btn-primary' : 'btn-secondary' }}"
+                                                t-on-click="() => this.setWidth(size[0])"
+                                                t-att-title="size[2]"
+                                            >
+                                                <i t-attf-class="fa {{ size[1] }}" />
+                                            </button>
+                                        </t>
+                                    </div>
+                                    <button
+                                        t-if="message.has_remote_images"
+                                        class="btn btn-sm btn-secondary"
+                                        t-on-click="toggleImages"
+                                    >
+                                        <i
+                                            t-attf-class="fa {{ state.showImages ? 'fa-eye-slash' : 'fa-picture-o' }}"
+                                        />
+                                        <t
+                                            t-if="state.showImages"
+                                        > Block remote images</t>
+                                        <t t-else=""> Show remote images</t>
+                                    </button>
+                                    <span
+                                        t-if="message.has_remote_images and !state.showImages"
+                                        class="text-muted"
+                                    >
+                                        Remote images are blocked, as many mail programs do at first.
+                                    </span>
+                                    <span class="ms-auto">
+                                        Screenshot:
+                                        <a
+                                        t-att-href="screenshotUrl(600)"
+                                        target="_blank"
+                                    >desktop</a>,
+                                        <a
+                                        t-att-href="screenshotUrl(375)"
+                                        target="_blank"
+                                    >phone</a>
+                                    </span>
+                                </div>
+                                <div class="o_ahasend_inbox_frame_wrap h-100 p-2">
+                                    <iframe
+                                        class="o_ahasend_inbox_frame bg-white border mx-auto d-block h-100"
+                                        t-att-style="'width: ' + widths[state.width]"
+                                        sandbox="allow-popups allow-popups-to-escape-sandbox"
+                                        referrerpolicy="no-referrer"
+                                        t-att-srcdoc="message.html"
+                                        title="Email"
+                                    />
+                                </div>
+                            </t>
+                            <pre
+                                t-elif="state.tab === 'text'"
+                                class="p-3 o_ahasend_inbox_pre"
+                                t-esc="message.text or 'This email has no text part.'"
+                            />
+                            <table
+                                t-elif="state.tab === 'headers'"
+                                class="table table-sm m-0 o_ahasend_inbox_headers"
+                            >
+                                <t
+                                    t-foreach="message.headers"
+                                    t-as="header"
+                                    t-key="header_index"
+                                >
+                                    <tr>
+                                        <th class="text-nowrap" t-esc="header[0]" />
+                                        <td t-esc="header[1]" />
+                                    </tr>
+                                </t>
+                            </table>
+                            <pre
+                                t-elif="state.tab === 'source'"
+                                class="p-3 o_ahasend_inbox_pre"
+                                t-esc="message.source or 'AhaSend gave no source for this email.'"
+                            />
+                            <div t-elif="state.tab === 'attachments'" class="p-3">
+                                <div
+                                    t-if="!message.attachments.length"
+                                    class="text-muted"
+                                >This email has no attachments.</div>
+                                <table t-else="" class="table table-sm">
+                                    <t
+                                        t-foreach="message.attachments"
+                                        t-as="attachment"
+                                        t-key="attachment.id"
+                                    >
+                                        <tr>
+                                            <td>
+                                                <a
+                                                    t-att-href="attachmentUrl(attachment)"
+                                                >
+                                                    <i class="fa fa-paperclip me-1" />
+                                                    <t t-esc="attachment.name" />
+                                                </a>
+                                            </td>
+                                            <td
+                                                class="text-muted"
+                                                t-esc="attachment.mimetype"
+                                            />
+                                            <td
+                                                class="text-muted"
+                                                t-esc="formatSize(attachment.size)"
+                                            />
+                                            <td class="text-muted">
+                                                <t
+                                                    t-if="attachment.inline"
+                                                >inline image</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                            <div t-elif="state.tab === 'links'" class="p-3">
+                                <div
+                                    t-if="state.links and state.links.checking"
+                                    class="text-muted"
+                                ><i
+                                    class="fa fa-spinner fa-spin"
+                                /> Checking the links and images…</div>
+                                <t t-elif="state.links">
+                                    <p>
+                                        <t
+                                        t-esc="state.links.links.length"
+                                    /> links and images,
+                                        <strong
+                                        t-esc="state.links.errors"
+                                    /> with an error.
+                                        <t t-if="state.links.skipped"><t
+                                        t-esc="state.links.skipped"
+                                    /> not opened, because opening them could act, such as an unsubscribe or confirmation link.</t>
+                                        <button
+                                        class="btn btn-link btn-sm"
+                                        t-on-click="checkLinks"
+                                    >Check again</button>
+                                    </p>
+                                    <table class="table table-sm">
+                                        <t
+                                            t-foreach="state.links.links"
+                                            t-as="link"
+                                            t-key="link.url"
+                                        >
+                                            <tr
+                                                t-att-class="link.error ? 'table-danger' : ''"
+                                            >
+                                                <td
+                                                    class="text-nowrap"
+                                                    style="width: 1%"
+                                                >
+                                                    <span
+                                                        t-if="link.skipped"
+                                                        class="badge text-bg-secondary"
+                                                    >not opened</span>
+                                                    <span
+                                                        t-elif="link.error"
+                                                        class="badge text-bg-danger"
+                                                    >
+                                                        <t
+                                                            t-esc="link.status or link.reason"
+                                                        />
+                                                    </span>
+                                                    <span
+                                                        t-else=""
+                                                        class="badge text-bg-success"
+                                                        t-esc="link.status"
+                                                    />
+                                                </td>
+                                                <td
+                                                    class="text-muted"
+                                                    style="width: 1%"
+                                                    t-esc="link.kind === 'image' ? 'image' : 'link'"
+                                                />
+                                                <td class="text-break">
+                                                    <a
+                                                        t-att-href="link.url"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        t-esc="link.url"
+                                                    />
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </table>
+                                </t>
+                            </div>
+                            <div t-elif="state.tab === 'check'" class="p-3">
+                                <div
+                                    t-if="state.htmlCheck and state.htmlCheck.checking"
+                                    class="text-muted"
+                                ><i
+                                    class="fa fa-spinner fa-spin"
+                                /> Checking the HTML…</div>
+                                <t t-elif="state.htmlCheck">
+                                    <t t-set="check" t-value="state.htmlCheck" />
+                                    <div
+                                        t-if="!message.has_html"
+                                        class="text-muted"
+                                    >This email has no HTML part.</div>
+                                    <t t-else="">
+                                        <p>
+                                            How well mail programs support the HTML and CSS of this email, from the data of
+                                            <a
+                                            href="https://www.caniemail.com"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >caniemail.com</a>
+                                            (<t t-esc="check.data_date" />).
+                                        </p>
+                                        <div
+                                            class="progress mb-1 o_ahasend_inbox_score"
+                                        >
+                                            <div
+                                                class="progress-bar bg-success"
+                                                t-att-style="'width:' + check.supported + '%'"
+                                                t-esc="percent(check.supported)"
+                                            />
+                                            <div
+                                                class="progress-bar bg-warning"
+                                                t-att-style="'width:' + check.partial + '%'"
+                                                t-esc="check.partial >= 5 ? percent(check.partial) : ''"
+                                            />
+                                            <div
+                                                class="progress-bar bg-danger"
+                                                t-att-style="'width:' + check.unsupported + '%'"
+                                                t-esc="check.unsupported >= 5 ? percent(check.unsupported) : ''"
+                                            />
+                                        </div>
+                                        <div class="small text-muted mb-3">
+                                            Supported <t
+                                            t-esc="percent(check.supported)"
+                                        />, partly <t
+                                            t-esc="percent(check.partial)"
+                                        />, not <t
+                                            t-esc="percent(check.unsupported)"
+                                        />.
+                                        </div>
+                                        <div
+                                            t-if="!check.warnings.length"
+                                            class="text-success"
+                                        ><i
+                                            class="fa fa-check"
+                                        /> All mail programs in the data support what this email uses.</div>
+                                        <t
+                                            t-foreach="check.warnings"
+                                            t-as="warning"
+                                            t-key="warning.slug"
+                                        >
+                                            <div class="border rounded mb-2">
+                                                <div
+                                                    class="d-flex align-items-center gap-2 p-2 o_ahasend_inbox_warning"
+                                                    t-on-click="() => this.toggleWarning(warning.slug)"
+                                                >
+                                                    <i
+                                                        t-attf-class="fa {{ state.openWarning === warning.slug ? 'fa-caret-down' : 'fa-caret-right' }}"
+                                                    />
+                                                    <strong t-esc="warning.title" />
+                                                    <span
+                                                        class="badge text-bg-light border"
+                                                        t-esc="warning.category"
+                                                    />
+                                                    <span
+                                                        class="text-muted small"
+                                                    >found <t
+                                                        t-esc="warning.found"
+                                                    />×</span>
+                                                    <span
+                                                        class="ms-auto small text-nowrap"
+                                                    >
+                                                        <span
+                                                        class="text-success"
+                                                        t-esc="percent(warning.supported)"
+                                                    /> /
+                                                        <span
+                                                        class="text-warning"
+                                                        t-esc="percent(warning.partial)"
+                                                    /> /
+                                                        <span
+                                                        class="text-danger"
+                                                        t-esc="percent(warning.unsupported)"
+                                                    />
+                                                    </span>
+                                                </div>
+                                                <div
+                                                    t-if="state.openWarning === warning.slug"
+                                                    class="px-3 pb-2 small"
+                                                >
+                                                    <p
+                                                        t-if="warning.description"
+                                                        t-esc="warning.description"
+                                                    />
+                                                    <p>
+                                                        <a
+                                                            t-att-href="warning.url"
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >More on caniemail.com</a>
+                                                    </p>
+                                                    <table class="table table-sm">
+                                                        <t
+                                                            t-foreach="warning.results"
+                                                            t-as="result"
+                                                            t-key="result_index"
+                                                        >
+                                                            <tr
+                                                                t-if="result.support !== 'yes'"
+                                                            >
+                                                                <td
+                                                                    t-esc="result.name"
+                                                                />
+                                                                <td>
+                                                                    <span
+                                                                        t-if="result.support === 'no'"
+                                                                        class="badge text-bg-danger"
+                                                                    >no</span>
+                                                                    <span
+                                                                        t-else=""
+                                                                        class="badge text-bg-warning"
+                                                                    >partly</span>
+                                                                </td>
+                                                                <td
+                                                                    class="text-muted"
+                                                                    t-esc="result.note"
+                                                                />
+                                                            </tr>
+                                                        </t>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,28 @@
+In the production database:
+
+1.  Set up the *AhaSend for test databases* box, as the
+    `mail_sandbox_ahasend` module describes.
+2.  In the same box, click *Set up the test inbox*. Odoo creates an
+    AhaSend API key that may only read messages, limited to the sending
+    domain when one is set, and stores it. The API key of the AhaSend
+    settings needs the scope `api-keys:write` for this.
+
+Copies made from then on take that read-only key with them: Odoo's
+neutralization removes the AhaSend API key of the settings, but not
+this one.
+
+To use a key that you created in the AhaSend dashboard instead, give it
+the scope `messages:read:all` or `messages:read:{domain}`, turn on
+developer mode and fill it in under *Test inbox key*. This also works
+in a copy that was made before the key was set.
+
+*Keep test email for* sets how many days the test inbox keeps email:
+older email is deleted. 0 keeps all email. AhaSend itself keeps the
+content of an email for a limited time, depending on the plan, so the
+test inbox loads the content when the email arrives.
+
+*Remove the test inbox key* forgets the key and, when Odoo created it,
+deletes it in AhaSend, so that copies stop loading email.
+
+Users of the group *AhaSend test inbox* see the test inbox.
+Administrators are in it.

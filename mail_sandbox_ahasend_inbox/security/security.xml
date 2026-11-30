@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="group_ahasend_inbox" model="res.groups">
+        <field name="name">AhaSend test inbox</field>
+        <field
+            name="comment"
+        >Read the email that a test copy sent, in the Test inbox app.</field>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_ahasend_inbox'))]" />
+    </record>
+</odoo>

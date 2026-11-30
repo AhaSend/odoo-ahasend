@@ -1,0 +1,76 @@
+// Copyright 2026 AhaSend B.V.
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+.o_ahasend_inbox {
+    background-color: $o-view-background-color;
+
+    .o_ahasend_inbox_search {
+        max-width: 40rem;
+    }
+
+    .o_ahasend_inbox_list {
+        width: 24rem;
+        min-width: 18rem;
+        flex-shrink: 0;
+    }
+
+    .o_ahasend_inbox_item {
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgba($primary, 0.05);
+        }
+
+        &.o_selected {
+            background-color: rgba($primary, 0.12);
+        }
+
+        &.o_unread .o_ahasend_inbox_subject,
+        &.o_unread .o_ahasend_inbox_to {
+            font-weight: bold;
+        }
+
+        .badge {
+            cursor: pointer;
+        }
+    }
+
+    .o_ahasend_inbox_meta th {
+        width: 7rem;
+        color: $text-muted;
+        font-weight: normal;
+    }
+
+    .o_ahasend_inbox_tags {
+        max-width: 30rem;
+    }
+
+    .o_ahasend_inbox_frame {
+        max-width: 100%;
+        min-height: 30rem;
+    }
+
+    .o_ahasend_inbox_frame_wrap {
+        background-color: $gray-200;
+    }
+
+    .o_ahasend_inbox_pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.85rem;
+    }
+
+    .o_ahasend_inbox_headers td {
+        word-break: break-all;
+        font-family: $font-family-monospace;
+        font-size: 0.85rem;
+    }
+
+    .o_ahasend_inbox_score {
+        height: 1.5rem;
+    }
+
+    .o_ahasend_inbox_warning {
+        cursor: pointer;
+    }
+}
