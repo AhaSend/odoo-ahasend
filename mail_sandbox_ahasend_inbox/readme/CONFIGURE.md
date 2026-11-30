@@ -8,7 +8,7 @@ In the production database:
     settings needs the scope `api-keys:write` for this.
 
 To limit where the key works, fill in the IP addresses or ranges of the
-servers that run test copies under *Key works from*, before or after
+servers that run test copies under *IP Allow List*, before or after
 creating the key. Odoo gives the key that IP allow list, so a key that
 leaks cannot be used from anywhere else. Changing the list later updates
 the key; an empty list lets it work from any address. The key can read

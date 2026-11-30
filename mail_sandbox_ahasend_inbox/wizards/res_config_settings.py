@@ -31,7 +31,7 @@ class ResConfigSettings(models.TransientModel):
         "a few days to a month, depending on the plan.",
     )
     mail_sandbox_ahasend_inbox_ip_allow_list = fields.Char(
-        string="Test inbox key works from",
+        string="IP Allow List",
         config_parameter="ahasend.inbox_ip_allow_list",
         help="The IP addresses or ranges, such as 203.0.113.4 or "
         "198.51.100.0/24, of the servers that run test copies, separated by "
