@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:41+0000\n"
-"PO-Revision-Date: 2026-11-30 19:41+0000\n"
+"POT-Creation-Date: 2026-11-30 19:45+0000\n"
+"PO-Revision-Date: 2026-11-30 19:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -51,6 +51,17 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid ".eml"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid ""
+"<i class=\"fa fa-exclamation-triangle\" title=\"Warning\"/> The key can read every email of your sending\n"
+"                            domain in AhaSend, also the real email of this\n"
+"                            database. Anyone with administrator access to a\n"
+"                            test copy can read that email there. Limit the key\n"
+"                            to the IP addresses of your test servers below, and\n"
+"                            give Odoo a sending domain of its own."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -224,6 +235,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__create_date
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid ""
+"Creates an AhaSend API key that may only read\n"
+"                                email, which copies made from now on take with\n"
+"                                them."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -453,6 +472,14 @@ msgid "Read"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid ""
+"Read the email of your test copies in Odoo itself. A Test inbox app, much "
+"like webmail, shows each email that a test copy would have sent, as its "
+"recipient would see it. Nothing is delivered."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
 #: model:res.groups,comment:mail_sandbox_ahasend_inbox.group_ahasend_inbox
 msgid "Read the email that a test copy sent, in the Test inbox app."
 msgstr ""
@@ -475,11 +502,6 @@ msgid "Remote images are blocked, as many mail programs do at first."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
-msgid "Remove the test inbox key"
-msgstr ""
-
-#. module: mail_sandbox_ahasend_inbox
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid "Screenshot:"
@@ -496,11 +518,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid "Sent from"
-msgstr ""
-
-#. module: mail_sandbox_ahasend_inbox
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
-msgid "Set up the test inbox"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -548,14 +565,6 @@ msgstr ""
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__tag_ids
 msgid "Tags"
-msgstr ""
-
-#. module: mail_sandbox_ahasend_inbox
-#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
-msgid ""
-"Test copies show the email they send in a Test inbox\n"
-"                        app, loaded from AhaSend. For that they need a key\n"
-"                        that may only read email."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -630,9 +639,9 @@ msgstr ""
 #: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
 msgid ""
 "The test inbox has no AhaSend key to read the email with. In the production "
-"database, click Set up the test inbox in the AhaSend for test databases box,"
-" then make a new copy. Or fill in a key under Test inbox key in this "
-"database."
+"database, click Turn on the test inbox in the Test inbox in Odoo box, then "
+"make a new copy. Or fill in a key under Test inbox key in this database "
+"(developer mode)."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -661,6 +670,16 @@ msgstr ""
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__email_to
 msgid "To"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Turn off the test inbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Turn on the test inbox"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox

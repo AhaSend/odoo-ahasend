@@ -6,6 +6,8 @@ from datetime import timedelta
 from email.message import EmailMessage
 from unittest.mock import patch
 
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
@@ -283,6 +285,14 @@ class TestAhaSendInbox(BaseCommon):
         )
         with self.assertRaises(AccessError):
             self.messages.with_user(user).inbox_state()
+
+    def test_setting_follows_the_test_copies_box(self):
+        arch = self.env["res.config.settings"].get_view(view_type="form")["arch"]
+        tree = etree.fromstring(arch)
+        box = tree.xpath("//setting[@id='mail_sandbox_ahasend']")[0]
+        following = box.getnext()
+        self.assertEqual(following.get("id"), "mail_sandbox_ahasend_inbox")
+        self.assertIn("#test-inbox-in-odoo", following.get("documentation"))
 
     def test_menu_only_in_test_databases(self):
         menu = self.env.ref("mail_sandbox_ahasend_inbox.menu_ahasend_inbox_root")
