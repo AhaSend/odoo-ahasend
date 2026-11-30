@@ -109,6 +109,16 @@ class TestAhaSendApi(BaseCommon):
         ):
             self.api._ahasend_request("POST", "/webhooks", json={})
 
+    def test_request_error_ip_allow_list(self):
+        answer = json_response(
+            {"message": "Request rejected by the API key IP allow list"}, status=403
+        )
+        with (
+            patch(REQUEST, return_value=answer),
+            self.assertRaisesRegex(UserError, "IP allow list"),
+        ):
+            self.api._ahasend_request("GET", "/messages")
+
     def test_scope(self):
         for method, path, scope in (
             ("POST", "/webhooks", "webhooks:write:all"),
