@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Odoo's neutralization turns crons off in a copy: there the test
+         inbox loads email when someone has Odoo open. This cron is for a
+         database whose email goes to the sandbox with the mode Always, and
+         for the cleanup. -->
+    <record id="ir_cron_ahasend_inbox_sync" model="ir.cron">
+        <field name="name">AhaSend: load the test inbox</field>
+        <field name="model_id" ref="model_ahasend_inbox_message" />
+        <field name="state">code</field>
+        <field name="code">model._inbox_cron()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

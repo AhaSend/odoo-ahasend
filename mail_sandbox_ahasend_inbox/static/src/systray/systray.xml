@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="mail_sandbox_ahasend_inbox.Systray">
+        <div t-if="state.available" class="o_ahasend_inbox_systray">
+            <button
+                class="o-dropdown dropdown-toggle o-dropdown--narrow btn btn-link"
+                t-on-click="openInbox"
+                title="Test inbox: the email this test database sent"
+            >
+                <i class="fa fa-lg fa-flask" role="img" aria-label="Test inbox" />
+                <span
+                    t-if="state.unread"
+                    class="o-mail-MessagingMenu-counter badge rounded-pill"
+                    t-esc="state.unread"
+                />
+            </button>
+        </div>
+    </t>
+</templates>

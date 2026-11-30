@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 AhaSend B.V.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.ahasend.sandbox.inbox</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="mail_sandbox_ahasend.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//setting[@id='mail_sandbox_ahasend']//div[hasclass('content-group')]"
+                position="inside"
+            >
+                <field name="mail_sandbox_ahasend_inbox_is_test" invisible="1" />
+                <div class="mt16" invisible="not mail_sandbox_ahasend_smtp_user">
+                    <div class="o_form_label">Test inbox in Odoo</div>
+                    <div class="text-muted">
+                        Test copies show the email they send in a Test inbox
+                        app, loaded from AhaSend. For that they need a key
+                        that may only read email.
+                    </div>
+                    <div class="mt8" invisible="mail_sandbox_ahasend_inbox_api_key">
+                        <button
+                            type="object"
+                            name="action_ahasend_inbox_create_key"
+                            noSaveDialog="true"
+                            string="Set up the test inbox"
+                            icon="oi-arrow-right"
+                            class="btn-link"
+                        />
+                    </div>
+                    <div class="mt8" invisible="not mail_sandbox_ahasend_inbox_api_key">
+                        <button
+                            type="object"
+                            name="action_ahasend_inbox_remove_key"
+                            string="Remove the test inbox key"
+                            icon="oi-arrow-right"
+                            class="btn-link"
+                            confirm="Copies made from now on can no longer load their email into the test inbox. When Odoo created the key, it also deletes it in AhaSend, so copies made before stop loading email as well."
+                        />
+                    </div>
+                    <div class="mt8" invisible="not mail_sandbox_ahasend_inbox_is_test">
+                        <button
+                            type="object"
+                            name="action_ahasend_inbox_open"
+                            string="Open the test inbox"
+                            icon="oi-arrow-right"
+                            class="btn-link"
+                        />
+                    </div>
+                    <div class="row mt8">
+                        <label
+                            for="mail_sandbox_ahasend_inbox_keep_days"
+                            string="Keep test email for"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <div class="col-lg-8">
+                            <field
+                            name="mail_sandbox_ahasend_inbox_keep_days"
+                            class="oe_inline"
+                            style="width: 4rem"
+                        /> days (0 keeps all)
+                        </div>
+                    </div>
+                    <div class="row mt8" groups="base.group_no_one">
+                        <label
+                            for="mail_sandbox_ahasend_inbox_api_key"
+                            string="Test inbox key"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <field
+                            class="col-lg-8"
+                            name="mail_sandbox_ahasend_inbox_api_key"
+                            password="True"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

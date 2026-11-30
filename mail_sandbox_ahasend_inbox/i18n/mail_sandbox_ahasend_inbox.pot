@@ -1,0 +1,737 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_sandbox_ahasend_inbox
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:33+0000\n"
+"PO-Revision-Date: 2026-11-30 09:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/systray/systray.esm.js:0
+msgid "%s new test emails"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ", not"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ", partly"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ".eml"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.constraint,message:mail_sandbox_ahasend_inbox.constraint_ahasend_inbox_tag_name_unique
+msgid "A tag of the test inbox with this name exists already."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__active
+msgid "Active"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Add tags, separated by commas"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__ahasend_id
+msgid "AhaSend ID"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/wizards/res_config_settings.py:0
+msgid "AhaSend created the key but did not return its secret."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ""
+"AhaSend no longer keeps the content of this email: it keeps it for a few "
+"days to a month, depending on the plan. The test inbox loads the content "
+"when the email arrives, while Odoo is open."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__ahasend_tags
+msgid "AhaSend tags"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "AhaSend tags:"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:res.groups,name:mail_sandbox_ahasend_inbox.group_ahasend_inbox
+msgid "AhaSend test inbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model,name:mail_sandbox_ahasend_inbox.model_ahasend_inbox_message
+msgid "AhaSend test inbox message"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model,name:mail_sandbox_ahasend_inbox.model_ahasend_inbox_tag
+msgid "AhaSend test inbox tag"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.actions.server,name:mail_sandbox_ahasend_inbox.ir_cron_ahasend_inbox_sync_ir_actions_server
+msgid "AhaSend: load the test inbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "All mail programs in the data support what this email uses."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,help:mail_sandbox_ahasend_inbox.field_res_config_settings__mail_sandbox_ahasend_inbox_api_key
+msgid ""
+"An AhaSend API key that may only read messages. Test copies of this database"
+" take it with them and load their email with it."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Attachments"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Block remote images"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Check again"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Checking the HTML…"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Checking the links and images…"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Choose an email to read it as the recipient would."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Clear the search"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__color
+msgid "Color"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model,name:mail_sandbox_ahasend_inbox.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model,name:mail_sandbox_ahasend_inbox.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__content_state
+msgid "Content State"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid ""
+"Copies made from now on can no longer load their email into the test inbox. "
+"When Odoo created the key, it also deletes it in AhaSend, so copies made "
+"before stop loading email as well."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__create_uid
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__create_date
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__date
+msgid "Date"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Delete"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Delete all"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.esm.js:0
+msgid "Delete all email from the test inbox?"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__display_name
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__display_name
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__res_id
+msgid "Document"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__res_model
+msgid "Document model"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__record_name
+msgid "Document name"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Download the .eml file, to open it in a mail program"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Email"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__email_from
+msgid "From"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__body_html
+msgid "HTML"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__has_attachments
+msgid "Has Attachments"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__headers
+msgid "Headers"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ""
+"How well mail programs support the HTML and CSS of this email, from the data"
+" of"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__id
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__id
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_config_settings__id
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__inline_images
+msgid "Inline Images"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_config_settings__mail_sandbox_ahasend_inbox_keep_days
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Keep test email for"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__write_uid
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__write_date
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Load new email from AhaSend"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields.selection,name:mail_sandbox_ahasend_inbox.selection__ahasend_inbox_message__content_state__loaded
+msgid "Loaded"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__mail_message_id
+msgid "Mail Message"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_config_settings__mail_sandbox_ahasend_inbox_is_test
+msgid "Mail Sandbox Ahasend Inbox Is Test"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Mark all read"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Mark as unread"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model,name:mail_sandbox_ahasend_inbox.model_ir_ui_menu
+msgid "Menu"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__message_id_header
+msgid "Message-ID"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "More on caniemail.com"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_tag__name
+msgid "Name"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/systray/systray.esm.js:0
+msgid "New test email"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "No email matches the search."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "No email yet. Email that this database sends shows up here."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields.selection,name:mail_sandbox_ahasend_inbox.selection__ahasend_inbox_message__content_state__expired
+msgid "No longer kept by AhaSend"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields.selection,name:mail_sandbox_ahasend_inbox.selection__ahasend_inbox_message__content_state__pending
+msgid "Not loaded yet"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/systray/systray.esm.js:0
+msgid "Open"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Open the test inbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__is_read
+msgid "Read"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:res.groups,comment:mail_sandbox_ahasend_inbox.group_ahasend_inbox
+msgid "Read the email that a test copy sent, in the Test inbox app."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__partner_id
+msgid "Recipient"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Refresh"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Remote images are blocked, as many mail programs do at first."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Remove the test inbox key"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Screenshot:"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ""
+"Search, or from: to: subject: tag: is:unread has:attachment after:2026-11-30"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Sent from"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Set up the test inbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Show more"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Show remote images"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__size
+msgid "Size"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__raw
+msgid "Source"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__status
+msgid "Status"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__subject
+msgid "Subject"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Supported"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__tag_ids
+msgid "Tags"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid ""
+"Test copies show the email they send in a Test inbox\n"
+"                        app, loaded from AhaSend. For that they need a key\n"
+"                        that may only read email."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/res_partner.py:0
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/systray/systray.xml:0
+#: code:addons/mail_sandbox_ahasend_inbox/wizards/res_config_settings.py:0
+#: model:ir.actions.client,name:mail_sandbox_ahasend_inbox.action_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_partner__ahasend_inbox_count
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_users__ahasend_inbox_count
+#: model:ir.ui.menu,name:mail_sandbox_ahasend_inbox.menu_ahasend_inbox_root
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.view_partner_form
+msgid "Test inbox"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Test inbox in Odoo"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_res_config_settings__mail_sandbox_ahasend_inbox_api_key
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "Test inbox key"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/systray/systray.xml:0
+msgid "Test inbox: the email this test database sent"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__body_text
+msgid "Text"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model:ir.model.fields,help:mail_sandbox_ahasend_inbox.field_res_config_settings__mail_sandbox_ahasend_inbox_keep_days
+msgid ""
+"The test inbox deletes email older than this number of days. 0 keeps all "
+"email. AhaSend itself keeps the content of an email for a few days to a "
+"month, depending on the plan."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/wizards/res_config_settings.py:0
+msgid "The test inbox has a key already. Remove it first."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid ""
+"The test inbox has no AhaSend key to read the email with. In the production "
+"database, click Set up the test inbox in the AhaSend for test databases box,"
+" then make a new copy. Or fill in a key under Test inbox key in this "
+"database."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid ""
+"This database sends real email. The test inbox shows the email of test "
+"copies of this database, and of a database whose AhaSend setting Send to the"
+" test inbox is Always."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "This email has no HTML part."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "This email has no attachments."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+#: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__email_to
+msgid "To"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ""
+"Words search the subject, the addresses and the text. Quote a phrase with "
+"\". Filters: from:, to:, subject:, tag:, status:, is:read, is:unread, "
+"has:attachment, before: and after: with a date (YYYY-MM-DD). Put - before a "
+"filter or word to leave it out."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid "You have no access to the test inbox."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "caniemail.com"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "days"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
+msgid "days (0 keeps all)"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "desktop"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "email"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "found"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "inline image"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "kept"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "links and images,"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "no"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "not opened"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid ""
+"not opened, because opening them could act, such as an unsubscribe or "
+"confirmation link."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "partly"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "phone"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "s"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "unread"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "with an error."
+msgstr ""
