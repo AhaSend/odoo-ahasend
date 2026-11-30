@@ -10,85 +10,83 @@
             <!-- In the Emails block of the general settings, after Odoo's own
                  Gmail and Outlook settings -->
             <setting id="email-outlook-setting" position="after">
-                    <setting
-                        id="mail_ahasend"
-                        string="Use AhaSend"
-                        help="Send, track, receive and test email through your AhaSend account."
-                        documentation="https://ahasend.com/docs/guides/odoo#connect-your-account"
+                <setting
+                    id="mail_ahasend"
+                    string="Use AhaSend"
+                    help="Send, track, receive and test email through your AhaSend account."
+                    documentation="https://ahasend.com/docs/guides/odoo#connect-your-account"
+                >
+                    <field name="mail_ahasend_enabled" />
+                    <field name="mail_ahasend_url_is_public" invisible="1" />
+                    <div
+                        id="mail_ahasend_settings"
+                        class="content-group"
+                        invisible="not mail_ahasend_enabled"
                     >
-                        <field name="mail_ahasend_enabled" />
-                        <field name="mail_ahasend_url_is_public" invisible="1" />
+                        <div class="row mt16">
+                            <label
+                                for="mail_ahasend_account_id"
+                                string="Account ID"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                class="col-lg-8"
+                                name="mail_ahasend_account_id"
+                                required="mail_ahasend_enabled"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="mail_ahasend_api_key"
+                                string="Secret key"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                class="col-lg-8"
+                                name="mail_ahasend_api_key"
+                                password="True"
+                                required="mail_ahasend_enabled"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="mail_ahasend_domain"
+                                string="Sending domain"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                class="col-lg-8"
+                                name="mail_ahasend_domain"
+                                placeholder="All domains"
+                            />
+                        </div>
+                        <field name="mail_ahasend_url_is_inferred" invisible="1" />
+                        <div class="row" invisible="mail_ahasend_url_is_inferred">
+                            <label
+                                for="mail_ahasend_base_url"
+                                string="Odoo URL"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                class="col-lg-8"
+                                name="mail_ahasend_base_url"
+                                placeholder="https://odoo.example.com"
+                            />
+                        </div>
                         <div
-                            id="mail_ahasend_settings"
-                            class="content-group"
-                            invisible="not mail_ahasend_enabled"
+                            class="text-warning"
+                            invisible="mail_ahasend_url_is_public"
                         >
-                            <div class="row mt16">
-                                <label
-                                    for="mail_ahasend_account_id"
-                                    string="Account ID"
-                                    class="col-lg-4 o_light_label"
-                                />
-                                <field
-                                    class="col-lg-8"
-                                    name="mail_ahasend_account_id"
-                                    required="mail_ahasend_enabled"
-                                />
-                            </div>
-                            <div class="row">
-                                <label
-                                    for="mail_ahasend_api_key"
-                                    string="Secret key"
-                                    class="col-lg-4 o_light_label"
-                                />
-                                <field
-                                    class="col-lg-8"
-                                    name="mail_ahasend_api_key"
-                                    password="True"
-                                    required="mail_ahasend_enabled"
-                                />
-                            </div>
-                            <div class="row">
-                                <label
-                                    for="mail_ahasend_domain"
-                                    string="Sending domain"
-                                    class="col-lg-4 o_light_label"
-                                />
-                                <field
-                                    class="col-lg-8"
-                                    name="mail_ahasend_domain"
-                                    placeholder="All domains"
-                                />
-                            </div>
-                            <field name="mail_ahasend_url_is_inferred" invisible="1" />
-                            <div class="row" invisible="mail_ahasend_url_is_inferred">
-                                <label
-                                    for="mail_ahasend_base_url"
-                                    string="Odoo URL"
-                                    class="col-lg-4 o_light_label"
-                                />
-                                <field
-                                    class="col-lg-8"
-                                    name="mail_ahasend_base_url"
-                                    placeholder="https://odoo.example.com"
-                                />
-                            </div>
-                            <div
-                                class="text-warning"
-                                invisible="mail_ahasend_url_is_public"
-                            >
                             <i class="fa fa-exclamation-triangle" title="Warning" />
                             AhaSend can only send events and email to a public https:// address.
                         </div>
-                        </div>
-                    </setting>
+                    </div>
+                </setting>
             </setting>
         </field>
     </record>
     <record id="res_config_settings_view_form_sending" model="ir.ui.view">
-        <field
-            name="name"
-        >res.config.settings.view.form.inherit.ahasend.sending</field>
+        <field name="name">res.config.settings.view.form.inherit.ahasend.sending</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="mail_ahasend.res_config_settings_view_form" />
         <!-- Views apply by priority, each one right after the AhaSend setting:

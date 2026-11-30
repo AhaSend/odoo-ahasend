@@ -109,9 +109,7 @@
         </field>
     </record>
     <record id="res_config_settings_view_form_toolbox" model="ir.ui.view">
-        <field
-            name="name"
-        >res.config.settings.view.form.inherit.ahasend.toolbox</field>
+        <field name="name">res.config.settings.view.form.inherit.ahasend.toolbox</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="mail_ahasend.res_config_settings_view_form" />
         <!-- The lowest priority of the AhaSend views: the toolbox comes last -->

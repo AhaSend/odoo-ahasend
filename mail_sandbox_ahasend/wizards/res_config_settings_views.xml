@@ -58,14 +58,14 @@
                             class="mt8 text-warning"
                             invisible="not mail_sandbox_ahasend_is_forced or mail_sandbox_ahasend_is_copy"
                         >
-                            <i class="fa fa-flask" title="Test inbox" /> All email of this
+                            <i
+                            class="fa fa-flask"
+                            title="Test inbox"
+                        /> All email of this
                             database goes to the test inbox in AhaSend. Nothing is
                             delivered.
                         </div>
-                        <div
-                            class="mt8"
-                            invisible="not mail_sandbox_ahasend_smtp_user"
-                        >
+                        <div class="mt8" invisible="not mail_sandbox_ahasend_smtp_user">
                             <button
                                 type="object"
                                 name="action_ahasend_clear_sandbox_credential"
@@ -79,7 +79,10 @@
                             class="mt8 text-success"
                             invisible="not mail_sandbox_ahasend_is_copy"
                         >
-                            <i class="fa fa-flask" title="Test inbox" /> This database is a
+                            <i
+                            class="fa fa-flask"
+                            title="Test inbox"
+                        /> This database is a
                             test copy (Odoo neutralized it): its email goes to the
                             test inbox in AhaSend, not to the recipients.
                         </div>
@@ -91,7 +94,9 @@
                                 href="https://dash.ahasend.com/account/-/transactional/messages"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                            ><i class="oi oi-arrow-right" /> View the email in AhaSend</a>
+                            ><i
+                                class="oi oi-arrow-right"
+                            /> View the email in AhaSend</a>
                         </div>
                         <div class="mt8" invisible="not mail_sandbox_ahasend_is_copy">
                             <button
@@ -104,7 +109,9 @@
                             />
                         </div>
                         <div class="mt16" groups="base.group_no_one">
-                            <div class="o_form_label">Test-only login, set up by hand</div>
+                            <div
+                                class="o_form_label"
+                            >Test-only login, set up by hand</div>
                             <div class="text-muted">
                                 Only needed when you created an SMTP credential
                                 with Sandbox turned on in the AhaSend dashboard
