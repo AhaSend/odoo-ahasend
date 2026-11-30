@@ -24,7 +24,7 @@ class AhaSendInboxController(http.Controller):
             raise request.not_found()
         if message.content_state == "pending":
             message._inbox_load_content()
-        if not message.raw:
+        if not message.exists() or not message.raw:
             raise request.not_found()
         name = re.sub(r"[^\w .-]", "", message.subject or "email").strip()[:80]
         return request.make_response(

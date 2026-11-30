@@ -115,6 +115,12 @@ def _html_to_png(html, width):
             return None
 
 
+def _is_sandbox(status):
+    """Tell whether an AhaSend status is that of a sandbox email, such as
+    Sandbox Delivered. The test inbox keeps no other email."""
+    return (status or "").strip().lower().startswith("sandbox")
+
+
 def _rfc3339(moment):
     return moment.replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -280,6 +286,12 @@ class AhaSendInboxMessage(models.Model):
         existing = self.with_context(active_test=False).search(
             [("ahasend_id", "=", ahasend_id)], limit=1
         )
+        if not _is_sandbox(item.get("status")):
+            # Only sandbox email belongs in the test inbox: email that was
+            # delivered for real, also with the tag of this database, stays
+            # out, and a message that turns out not to be one is removed
+            existing.sudo().unlink()
+            return 0
         if existing:
             if existing.status != item.get("status") or existing.ahasend_tags != tags:
                 existing.write({"status": item.get("status"), "ahasend_tags": tags})
@@ -364,8 +376,17 @@ class AhaSendInboxMessage(models.Model):
                 if raise_errors:
                     raise
                 continue
-            if result.get("status"):
-                message.status = result["status"]
+            status = result.get("status") or message.status
+            if not _is_sandbox(status):
+                _logger.warning(
+                    "AhaSend: message %s is no sandbox email (%s), not shown "
+                    "in the test inbox",
+                    message.ahasend_id,
+                    status,
+                )
+                message.sudo().unlink()
+                continue
+            message.status = status
             raw = result.get("content")
             if raw:
                 message._inbox_store_raw(
@@ -633,6 +654,8 @@ class AhaSendInboxMessage(models.Model):
         self.ensure_one()
         if self.content_state == "pending":
             self._inbox_load_content()
+            if not self.exists():
+                return None
         if not (self.body_html or self.body_text):
             return None
         width = min(max(int(width), 320), 1600)
@@ -669,7 +692,73 @@ class AhaSendInboxMessage(models.Model):
             "platforms": html_check.platforms(),
             "keep_days": self._inbox_keep_days(),
             "tag": self.env["ir.mail_server"]._ahasend_sandbox_tag(),
+            "user_email": self.env.user.email or "",
         }
+
+    @api.model
+    def inbox_send_test(self, email_to=None):
+        """Send a test email through the AhaSend sandbox of this database.
+
+        It only goes out where the sandbox mail server sends all email, so
+        that it never reaches the recipient.
+
+        :return: the address it was sent to
+        """
+        self._inbox_check_access()
+        reason = self._inbox_unavailable_reason()
+        if reason:
+            raise UserError(reason)
+        servers = self.env["ir.mail_server"]
+        server = servers._ahasend_sandbox_server()
+        if not server:
+            raise UserError(
+                self.env._(
+                    "This database has no AhaSend sandbox mail server, so a "
+                    "test email could not reach the test inbox. Click Use the "
+                    "AhaSend test inbox in the AhaSend for test databases box."
+                )
+            )
+        recipient = email_normalize(email_to or self.env.user.email or "")
+        if not recipient:
+            raise UserError(self.env._("Fill in a valid email address."))
+        now = fields.Datetime.context_timestamp(self, fields.Datetime.now())
+        body = "<p>{greeting}</p><p>{text}</p><p>{when}</p>".format(
+            greeting=escape(self.env._("Hello,")),
+            text=escape(
+                self.env._(
+                    "This is a test email of the Odoo database %(database)s. "
+                    "It went to the AhaSend sandbox and was not delivered.",
+                    database=self.env.cr.dbname,
+                )
+            ),
+            when=escape(now.strftime("%Y-%m-%d %H:%M:%S %Z")),
+        )
+        mail = (
+            self.env["mail.mail"]
+            .sudo()
+            .create(
+                {
+                    "subject": self.env._(
+                        "Test email from %(database)s", database=self.env.cr.dbname
+                    ),
+                    "body_html": body,
+                    "email_from": servers._get_default_from_address()
+                    or self.env.user.email_formatted,
+                    "email_to": recipient,
+                    "mail_server_id": server.id,
+                    "auto_delete": False,
+                }
+            )
+        )
+        mail.send(raise_exception=False)
+        if mail.state == "exception":
+            raise UserError(
+                self.env._(
+                    "The test email could not be sent: %(reason)s",
+                    reason=mail.failure_reason or "",
+                )
+            )
+        return recipient
 
     @api.model
     def inbox_poll(self, force=False):
@@ -708,6 +797,15 @@ class AhaSendInboxMessage(models.Model):
         self.ensure_one()
         if self.content_state == "pending":
             self._inbox_load_content()
+            if not self.exists():
+                # Removed, not refused: a refusal would undo the removal
+                return {
+                    "removed": True,
+                    "reason": self.env._(
+                        "This email is no sandbox email, so the test inbox "
+                        "does not show it."
+                    ),
+                }
         if not self.is_read:
             self.is_read = True
         attachments = (

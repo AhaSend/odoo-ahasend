@@ -17,7 +17,7 @@
                     id="mail_sandbox_ahasend_inbox"
                     string="Test inbox in Odoo"
                     documentation="https://ahasend.com/docs/guides/odoo#test-inbox-in-odoo"
-                    help="Read the email of your test copies in Odoo itself. A Test inbox app, much like webmail, shows each email that a test copy would have sent, as its recipient would see it. Nothing is delivered."
+                    help="Read the email of your test copies in Odoo itself. In a test copy, open the Test inbox app from the main menu, or click the flask icon in the top bar. Much like webmail, it shows each email the copy would have sent, as its recipient would see it. Nothing is delivered."
                     invisible="not mail_ahasend_enabled or not mail_sandbox_ahasend_smtp_user"
                 >
                     <field name="mail_sandbox_ahasend_inbox_is_test" invisible="1" />

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:45+0000\n"
-"PO-Revision-Date: 2026-11-30 19:45+0000\n"
+"POT-Creation-Date: 2026-11-30 19:54+0000\n"
+"PO-Revision-Date: 2026-11-30 19:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -170,6 +170,12 @@ msgstr ""
 #. module: mail_sandbox_ahasend_inbox
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid "Check again"
 msgstr ""
 
@@ -307,6 +313,12 @@ msgid "Email"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid "Fill in a valid email address."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__email_from
@@ -329,6 +341,12 @@ msgid "Headers"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid "Hello,"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid ""
@@ -348,6 +366,12 @@ msgstr ""
 #. module: mail_sandbox_ahasend_inbox
 #: model:ir.model.fields,field_description:mail_sandbox_ahasend_inbox.field_ahasend_inbox_message__inline_images
 msgid "Inline Images"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "It goes to the AhaSend sandbox and is never delivered."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -474,8 +498,9 @@ msgstr ""
 #. module: mail_sandbox_ahasend_inbox
 #: model_terms:ir.ui.view,arch_db:mail_sandbox_ahasend_inbox.res_config_settings_view_form
 msgid ""
-"Read the email of your test copies in Odoo itself. A Test inbox app, much "
-"like webmail, shows each email that a test copy would have sent, as its "
+"Read the email of your test copies in Odoo itself. In a test copy, open the "
+"Test inbox app from the main menu, or click the flask icon in the top bar. "
+"Much like webmail, it shows each email the copy would have sent, as its "
 "recipient would see it. Nothing is delivered."
 msgstr ""
 
@@ -512,6 +537,30 @@ msgstr ""
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid ""
 "Search, or from: to: subject: tag: is:unread has:attachment after:2026-11-30"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Send"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Send a test email through the AhaSend sandbox of this database"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Send a test email to"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "Send test email"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -568,6 +617,18 @@ msgid "Tags"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid "Test email from %(database)s"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.esm.js:0
+msgid "Test email sent to %s. It shows up here in a few seconds."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
 #. odoo-javascript
 #. odoo-python
 #: code:addons/mail_sandbox_ahasend_inbox/models/res_partner.py:0
@@ -621,6 +682,12 @@ msgid ""
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid "The test email could not be sent: %(reason)s"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
 #: model:ir.model.fields,help:mail_sandbox_ahasend_inbox.field_res_config_settings__mail_sandbox_ahasend_inbox_keep_days
 msgid ""
 "The test inbox deletes email older than this number of days. 0 keeps all "
@@ -648,6 +715,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
 msgid ""
+"This database has no AhaSend sandbox mail server, so a test email could not "
+"reach the test inbox. Click Use the AhaSend test inbox in the AhaSend for "
+"test databases box."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid ""
 "This database sends real email. The test inbox shows the email of test "
 "copies of this database, and of a database whose AhaSend setting Send to the"
 " test inbox is Always."
@@ -663,6 +739,20 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid "This email has no attachments."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid "This email is no sandbox email, so the test inbox does not show it."
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-python
+#: code:addons/mail_sandbox_ahasend_inbox/models/ahasend_inbox_message.py:0
+msgid ""
+"This is a test email of the Odoo database %(database)s. It went to the "
+"AhaSend sandbox and was not delivered."
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
@@ -749,6 +839,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
 msgid "links and images,"
+msgstr ""
+
+#. module: mail_sandbox_ahasend_inbox
+#. odoo-javascript
+#: code:addons/mail_sandbox_ahasend_inbox/static/src/inbox/inbox.xml:0
+msgid "name@example.com"
 msgstr ""
 
 #. module: mail_sandbox_ahasend_inbox
