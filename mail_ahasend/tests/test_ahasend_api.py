@@ -74,6 +74,13 @@ class TestAhaSendApi(BaseCommon):
             request.call_args.kwargs["headers"]["Authorization"], "Bearer aha-sk-test"
         )
 
+    def test_request_with_another_key(self):
+        with patch(REQUEST, return_value=json_response({})) as request:
+            self.api._ahasend_request("GET", "/messages", api_key="aha-sk-read")
+        self.assertEqual(
+            request.call_args.kwargs["headers"]["Authorization"], "Bearer aha-sk-read"
+        )
+
     def test_request_error(self):
         answer = json_response({"message": "Server error"}, status=500)
         with (
@@ -113,6 +120,8 @@ class TestAhaSendApi(BaseCommon):
             ("PUT", "/domains/example.com", "domains:write"),
             ("POST", "/suppressions", "suppressions:write"),
             ("DELETE", "/suppressions/a@example.com", "suppressions:delete"),
+            ("POST", "/api-keys", "api-keys:write"),
+            ("DELETE", "/api-keys/key-1", "api-keys:delete"),
             ("GET", "", "accounts:read"),
             ("GET", "/unknown", False),
         ):
