@@ -115,14 +115,18 @@ class AhaSendApi(models.AbstractModel):
             )
 
     @api.model
-    def _ahasend_request(self, method, path, params=None, json=None):
+    def _ahasend_request(self, method, path, params=None, json=None, api_key=None):
         """Call the AhaSend Management API.
 
         :param path: path after ``/v2/accounts/{account_id}``
+        :param api_key: an API key to use instead of the one of the settings,
+            such as a read-only key that a module keeps for itself
         :return: the decoded JSON answer, or ``{}`` for an empty answer
         :raise AhaSendError: when AhaSend answers an error status
         """
         values = self._ahasend_values()
+        if api_key:
+            values = values._replace(api_key=api_key)
         if not values.api_key or not values.account_id:
             raise UserError(
                 self.env._("Set the AhaSend API key and account ID in the settings.")
@@ -175,8 +179,8 @@ class AhaSendApi(models.AbstractModel):
             return f"{resource}:{action}:all"
         if resource == "domains":
             return "domains:delete:all" if action == "delete" else f"domains:{action}"
-        if resource == "suppressions":
-            return f"suppressions:{action}"
+        if resource in ("suppressions", "api-keys"):
+            return f"{resource}:{action}"
         return False
 
     @api.model
@@ -222,6 +226,7 @@ class AhaSendApi(models.AbstractModel):
                     "webhooks": self.env._("the webhook"),
                     "routes": self.env._("the route"),
                     "smtp-credentials": self.env._("the SMTP credential"),
+                    "api-keys": self.env._("the API key"),
                 }
                 raise AhaSendError(
                     self.env._(
