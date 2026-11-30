@@ -176,7 +176,8 @@ class TestAhaSendInbox(BaseCommon):
         answer = json_response(
             {"id": "msg-1", "status": "Delivered", "content": raw_email().decode()}
         )
-        with patch(REQUEST, return_value=answer):
+        logger = "odoo.addons.mail_sandbox_ahasend_inbox.models.ahasend_inbox_message"
+        with patch(REQUEST, return_value=answer), self.assertLogs(logger, "WARNING"):
             result = message.inbox_get()
         self.assertTrue(result["removed"])
         self.assertFalse(message.exists())
