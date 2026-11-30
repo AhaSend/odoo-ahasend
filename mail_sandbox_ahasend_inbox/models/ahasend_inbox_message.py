@@ -255,13 +255,14 @@ class AhaSendInboxMessage(models.Model):
         }
         api_helper = self.env["ahasend.api"]
         key = self._inbox_api_key()
+        domains = self._inbox_domains()
         new = 0
         for _page in range(SYNC_MAX_PAGES):
             result = api_helper._ahasend_request(
                 "GET", "/messages", params=params, api_key=key
             )
             for item in result.get("data") or []:
-                new += messages._inbox_upsert(item)
+                new += messages._inbox_upsert(item, domains)
             pagination = result.get("pagination") or {}
             if not pagination.get("has_more") or not pagination.get("next_cursor"):
                 break
@@ -274,7 +275,27 @@ class AhaSendInboxMessage(models.Model):
         return new
 
     @api.model
-    def _inbox_upsert(self, item):
+    def _inbox_domains(self):
+        """Return the sending domains whose email the test inbox shows, in
+        lower case, or an empty list when the settings name none."""
+        return [
+            domain.strip().lower()
+            for domain in self.env["ahasend.api"]._ahasend_domains()
+            if domain and domain.strip()
+        ]
+
+    @api.model
+    def _inbox_sender_allowed(self, sender, domains):
+        """Tell whether an email from this sender belongs in the test inbox:
+        its domain is one of the sending domains, when the settings name
+        any."""
+        if not domains:
+            return True
+        address = email_normalize(sender or "")
+        return bool(address) and address.rsplit("@", 1)[1] in domains
+
+    @api.model
+    def _inbox_upsert(self, item, domains=None):
         """Add or update a message from the list of AhaSend.
 
         :return: 1 when the message is new
@@ -286,10 +307,15 @@ class AhaSendInboxMessage(models.Model):
         existing = self.with_context(active_test=False).search(
             [("ahasend_id", "=", ahasend_id)], limit=1
         )
-        if not _is_sandbox(item.get("status")):
-            # Only sandbox email belongs in the test inbox: email that was
-            # delivered for real, also with the tag of this database, stays
-            # out, and a message that turns out not to be one is removed
+        if domains is None:
+            domains = self._inbox_domains()
+        if not _is_sandbox(item.get("status")) or not self._inbox_sender_allowed(
+            item.get("sender"), domains
+        ):
+            # Only sandbox email of the sending domains belongs in the test
+            # inbox: email that was delivered for real or sent from another
+            # domain stays out, also with the tag of this database, and a
+            # message that turns out not to belong is removed
             existing.sudo().unlink()
             return 0
         if existing:

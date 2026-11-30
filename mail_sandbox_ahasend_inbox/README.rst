@@ -114,9 +114,12 @@ copy, to an address you choose: it shows up in the test inbox after a
 few seconds and is never delivered. It only works in a database whose
 email goes to the sandbox mail server.
 
-The test inbox only keeps sandbox email: an email that AhaSend lists
-with another status, such as one delivered for real, stays out, also
-when it carries the tag of the copy.
+The test inbox only keeps sandbox email sent from the sending domain of
+the AhaSend settings, and from the marketing domain of Email Marketing:
+an email that AhaSend lists with another status, such as one delivered
+for real, or one from another domain, stays out, also when it carries
+the tag of the copy. Without a sending domain in the settings, email
+from every domain of the account counts.
 
 The search box takes words, which search the subject, the addresses and
 the text, and these filters: ``from:``, ``to:``, ``subject:``, ``tag:``,

@@ -152,6 +152,23 @@ class TestAhaSendInbox(BaseCommon):
         self._sync([list_item("msg-1", status="Delivered")])
         self.assertFalse(self.messages.with_context(active_test=False).search_count([]))
 
+    def test_only_email_of_the_sending_domain(self):
+        self.icp.set_param("ahasend.domain", "example.com")
+        self._sync(
+            [
+                list_item("msg-1", sender="shop@example.com"),
+                list_item("msg-2", sender="news@other.example.net"),
+                list_item("msg-3", sender="Shop@EXAMPLE.COM"),
+            ]
+        )
+        self.assertEqual(
+            sorted(self.messages.search([]).mapped("ahasend_id")), ["msg-1", "msg-3"]
+        )
+        # Without a sending domain in the settings, every domain counts
+        self.icp.set_param("ahasend.domain", False)
+        self._sync([list_item("msg-2", sender="news@other.example.net")])
+        self.assertEqual(self.messages.search_count([]), 3)
+
     def test_no_content_of_email_that_is_no_sandbox_email(self):
         self._sync([list_item()])
         message = self.messages.search([])

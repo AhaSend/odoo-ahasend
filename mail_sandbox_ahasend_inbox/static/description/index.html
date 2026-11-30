@@ -459,9 +459,12 @@ so it loads email only while someone has Odoo open.</p>
 copy, to an address you choose: it shows up in the test inbox after a
 few seconds and is never delivered. It only works in a database whose
 email goes to the sandbox mail server.</p>
-<p>The test inbox only keeps sandbox email: an email that AhaSend lists
-with another status, such as one delivered for real, stays out, also
-when it carries the tag of the copy.</p>
+<p>The test inbox only keeps sandbox email sent from the sending domain of
+the AhaSend settings, and from the marketing domain of Email Marketing:
+an email that AhaSend lists with another status, such as one delivered
+for real, or one from another domain, stays out, also when it carries
+the tag of the copy. Without a sending domain in the settings, email
+from every domain of the account counts.</p>
 <p>The search box takes words, which search the subject, the addresses and
 the text, and these filters: <tt class="docutils literal">from:</tt>, <tt class="docutils literal">to:</tt>, <tt class="docutils literal">subject:</tt>, <tt class="docutils literal">tag:</tt>,
 <tt class="docutils literal">status:</tt>, <tt class="docutils literal">is:read</tt>, <tt class="docutils literal">is:unread</tt>, <tt class="docutils literal">has:attachment</tt>, and
