@@ -191,6 +191,13 @@ class AhaSendApi(models.AbstractModel):
                 "AhaSend does not accept the API key. Check the account ID and "
                 "the secret key in the AhaSend settings."
             )
+        if status == 403 and "ip allow list" in (message or "").lower():
+            return self.env._(
+                "AhaSend refused the request from this server: the API key only "
+                "works from the IP addresses in its IP allow list. Add the "
+                "address of this server to the key, or ask the person who "
+                "manages the key in AhaSend."
+            )
         if status == 403:
             scope = self._ahasend_scope(method, path)
             if scope:

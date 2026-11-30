@@ -322,6 +322,78 @@ class TestAhaSendInbox(BaseCommon):
         self.assertTrue(request.call_args.args[1].endswith("/api-keys/key-1"))
         self.assertFalse(self.icp.get_param("ahasend.inbox_api_key"))
 
+    def test_ip_allow_list(self):
+        settings = self.env["res.config.settings"]
+        self.assertEqual(
+            settings._ahasend_inbox_ip_list(
+                "203.0.113.4, 198.51.100.7/24\n2001:db8::1 203.0.113.4"
+            ),
+            ["203.0.113.4/32", "198.51.100.0/24", "2001:db8::1/128"],
+        )
+        self.assertEqual(settings._ahasend_inbox_ip_list(""), [])
+        for wrong in ("not-an-ip", "0.0.0.0/0", "::/0"):
+            with self.assertRaises(UserError):
+                settings._ahasend_inbox_ip_list(wrong)
+
+    def test_create_key_with_ip_allow_list(self):
+        self.icp.set_param("database.is_neutralized", False)
+        self.icp.set_param("ahasend.api_key", "aha-sk-test")
+        self.icp.set_param("ahasend.inbox_api_key", False)
+        self.icp.set_param("ahasend.inbox_ip_allow_list", "203.0.113.4")
+        settings = self.env["res.config.settings"].create({})
+        created = {"id": "key-1", "secret_key": "aha-sk-read"}
+        with patch(REQUEST, return_value=json_response(created, 201)) as request:
+            settings.action_ahasend_inbox_create_key()
+        self.assertEqual(
+            request.call_args.kwargs["json"]["ip_allow_list"], ["203.0.113.4/32"]
+        )
+
+    def test_change_ip_allow_list_updates_the_key(self):
+        self.icp.set_param("database.is_neutralized", False)
+        self.icp.set_param("ahasend.api_key", "aha-sk-test")
+        self.icp.set_param("ahasend.inbox_api_key_id", "key-1")
+        settings = self.env["res.config.settings"].create(
+            {"mail_sandbox_ahasend_inbox_ip_allow_list": "198.51.100.7/24"}
+        )
+        with patch(REQUEST, return_value=json_response({"id": "key-1"})) as request:
+            settings.execute()
+        calls = [call for call in request.call_args_list if call.args[0] == "PUT"]
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(calls[0].args[1].endswith("/api-keys/key-1"))
+        self.assertEqual(
+            calls[0].kwargs["json"], {"ip_allow_list": ["198.51.100.0/24"]}
+        )
+        self.assertEqual(
+            self.icp.get_param("ahasend.inbox_ip_allow_list"), "198.51.100.0/24"
+        )
+        # Saving again without a change calls AhaSend no more
+        settings = self.env["res.config.settings"].create({})
+        with patch(REQUEST, return_value=json_response({})) as request:
+            settings.execute()
+        self.assertFalse(
+            [call for call in request.call_args_list if call.args[0] == "PUT"]
+        )
+        # Emptying the list removes it from the key
+        settings = self.env["res.config.settings"].create(
+            {"mail_sandbox_ahasend_inbox_ip_allow_list": ""}
+        )
+        with patch(REQUEST, return_value=json_response({"id": "key-1"})) as request:
+            settings.execute()
+        calls = [call for call in request.call_args_list if call.args[0] == "PUT"]
+        self.assertEqual(calls[0].kwargs["json"], {"ip_allow_list": []})
+
+    def test_ip_allow_list_in_a_copy_changes_no_key(self):
+        # The copy has no API key of the settings to change the key with
+        self.icp.set_param("ahasend.inbox_api_key_id", "key-1")
+        settings = self.env["res.config.settings"].create(
+            {"mail_sandbox_ahasend_inbox_ip_allow_list": "203.0.113.4"}
+        )
+        with patch(REQUEST, return_value=json_response({})) as request:
+            settings.execute()
+        self.assertFalse(
+            [call for call in request.call_args_list if call.args[0] == "PUT"]
+        )
+
     def test_neutralization_keeps_the_inbox_key(self):
         from odoo.modules.neutralize import neutralize_database
 

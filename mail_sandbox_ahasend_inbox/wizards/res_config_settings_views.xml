@@ -67,6 +67,18 @@
                         /> days (0 keeps all)
                         </div>
                     </div>
+                    <div class="row mt8">
+                        <label
+                            for="mail_sandbox_ahasend_inbox_ip_allow_list"
+                            string="Key works from"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <field
+                            class="col-lg-8"
+                            name="mail_sandbox_ahasend_inbox_ip_allow_list"
+                            placeholder="Any address, or such as 203.0.113.4, 198.51.100.0/24"
+                        />
+                    </div>
                     <div class="row mt8" groups="base.group_no_one">
                         <label
                             for="mail_sandbox_ahasend_inbox_api_key"
