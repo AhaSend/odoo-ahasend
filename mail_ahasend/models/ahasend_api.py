@@ -47,7 +47,7 @@ class AhaSendError(UserError):
     message AhaSend gave.
 
     The web client shows the error like a UserError: the module registers
-    this class with its error dialogs (static/src/js/ahasend_error.js).
+    this class with its error dialogs (static/src/js/ahasend_error.esm.js).
     """
 
     def __init__(self, message, status, detail=""):

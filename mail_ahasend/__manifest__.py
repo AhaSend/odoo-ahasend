@@ -18,7 +18,7 @@
     ],
     "assets": {
         "web.assets_backend": [
-            "mail_ahasend/static/src/js/ahasend_error.js",
+            "mail_ahasend/static/src/js/ahasend_error.esm.js",
         ],
     },
 }
