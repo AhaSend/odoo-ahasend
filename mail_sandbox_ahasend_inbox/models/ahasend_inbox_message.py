@@ -198,9 +198,9 @@ class AhaSendInboxMessage(models.Model):
         if not icp.get_param("ahasend.account_id") or not self._inbox_api_key():
             return self.env._(
                 "The test inbox has no AhaSend key to read the email with. In "
-                "the production database, click Set up the test inbox in the "
-                "AhaSend for test databases box, then make a new copy. Or fill "
-                "in a key under Test inbox key in this database."
+                "the production database, click Turn on the test inbox in the "
+                "Test inbox in Odoo box, then make a new copy. Or fill in a key "
+                "under Test inbox key in this database (developer mode)."
             )
         return False
 

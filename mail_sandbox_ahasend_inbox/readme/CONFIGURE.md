@@ -2,9 +2,9 @@ In the production database:
 
 1.  Set up the *AhaSend for test databases* box, as the
     `mail_sandbox_ahasend` module describes.
-2.  In the same box, click *Set up the test inbox*. Odoo creates an
-    AhaSend API key that may only read messages, limited to the sending
-    domain when one is set, and stores it. The API key of the AhaSend
+2.  In the *Test inbox in Odoo* box below it, click *Turn on the test
+    inbox*. Odoo creates an AhaSend API key that may only read messages,
+    limited to the sending domain when one is set, and stores it. The API key of the AhaSend
     settings needs the scope `api-keys:write` for this.
 
 To limit where the key works, fill in the IP addresses or ranges of the
@@ -12,8 +12,10 @@ servers that run test copies under *Key works from*, before or after
 creating the key. Odoo gives the key that IP allow list, so a key that
 leaks cannot be used from anywhere else. Changing the list later updates
 the key; an empty list lets it work from any address. The key can read
-every message of the sending domain, production email included, so
-keep this list as short as you can.
+every message of the sending domain, production email included: anyone
+with administrator access to a test copy can read that email in the test
+inbox. Keep this list as short as you can, and give Odoo a sending
+domain of its own, so that the key reaches only email that Odoo sent.
 
 Copies made from then on take that read-only key with them: Odoo's
 neutralization removes the AhaSend API key of the settings, but not
@@ -29,7 +31,7 @@ older email is deleted. 0 keeps all email. AhaSend itself keeps the
 content of an email for a limited time, depending on the plan, so the
 test inbox loads the content when the email arrives.
 
-*Remove the test inbox key* forgets the key and, when Odoo created it,
+*Turn off the test inbox* forgets the key and, when Odoo created it,
 deletes it in AhaSend, so that copies stop loading email.
 
 Users of the group *AhaSend test inbox* see the test inbox.

@@ -12,86 +12,107 @@
             ref="mail_sandbox_ahasend.res_config_settings_view_form"
         />
         <field name="arch" type="xml">
-            <xpath
-                expr="//setting[@id='mail_sandbox_ahasend']//div[hasclass('content-group')]"
-                position="inside"
-            >
-                <field name="mail_sandbox_ahasend_inbox_is_test" invisible="1" />
-                <div class="mt16" invisible="not mail_sandbox_ahasend_smtp_user">
-                    <div class="o_form_label">Test inbox in Odoo</div>
-                    <div class="text-muted">
-                        Test copies show the email they send in a Test inbox
-                        app, loaded from AhaSend. For that they need a key
-                        that may only read email.
-                    </div>
-                    <div class="mt8" invisible="mail_sandbox_ahasend_inbox_api_key">
-                        <button
-                            type="object"
-                            name="action_ahasend_inbox_create_key"
-                            noSaveDialog="true"
-                            string="Set up the test inbox"
-                            icon="oi-arrow-right"
-                            class="btn-link"
-                        />
-                    </div>
-                    <div class="mt8" invisible="not mail_sandbox_ahasend_inbox_api_key">
-                        <button
-                            type="object"
-                            name="action_ahasend_inbox_remove_key"
-                            string="Remove the test inbox key"
-                            icon="oi-arrow-right"
-                            class="btn-link"
-                            confirm="Copies made from now on can no longer load their email into the test inbox. When Odoo created the key, it also deletes it in AhaSend, so copies made before stop loading email as well."
-                        />
-                    </div>
-                    <div class="mt8" invisible="not mail_sandbox_ahasend_inbox_is_test">
-                        <button
-                            type="object"
-                            name="action_ahasend_inbox_open"
-                            string="Open the test inbox"
-                            icon="oi-arrow-right"
-                            class="btn-link"
-                        />
-                    </div>
-                    <div class="row mt8">
-                        <label
-                            for="mail_sandbox_ahasend_inbox_keep_days"
-                            string="Keep test email for"
-                            class="col-lg-4 o_light_label"
-                        />
-                        <div class="col-lg-8">
+            <xpath expr="//setting[@id='mail_sandbox_ahasend']" position="after">
+                <setting
+                    id="mail_sandbox_ahasend_inbox"
+                    string="Test inbox in Odoo"
+                    documentation="https://ahasend.com/docs/guides/odoo#test-inbox-in-odoo"
+                    help="Read the email of your test copies in Odoo itself. A Test inbox app, much like webmail, shows each email that a test copy would have sent, as its recipient would see it. Nothing is delivered."
+                    invisible="not mail_ahasend_enabled or not mail_sandbox_ahasend_smtp_user"
+                >
+                    <field name="mail_sandbox_ahasend_inbox_is_test" invisible="1" />
+                    <div class="content-group">
+                        <div class="mt8" invisible="mail_sandbox_ahasend_inbox_api_key">
+                            <button
+                                type="object"
+                                name="action_ahasend_inbox_create_key"
+                                noSaveDialog="true"
+                                string="Turn on the test inbox"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                            <div class="text-muted">
+                                Creates an AhaSend API key that may only read
+                                email, which copies made from now on take with
+                                them.
+                            </div>
+                        </div>
+                        <div class="mt8 text-warning">
+                            <i
+                            class="fa fa-exclamation-triangle"
+                            title="Warning"
+                        /> The key can read every email of your sending
+                            domain in AhaSend, also the real email of this
+                            database. Anyone with administrator access to a
+                            test copy can read that email there. Limit the key
+                            to the IP addresses of your test servers below, and
+                            give Odoo a sending domain of its own.
+                        </div>
+                        <div
+                            class="mt8"
+                            invisible="not mail_sandbox_ahasend_inbox_api_key"
+                        >
+                            <button
+                                type="object"
+                                name="action_ahasend_inbox_remove_key"
+                                string="Turn off the test inbox"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                                confirm="Copies made from now on can no longer load their email into the test inbox. When Odoo created the key, it also deletes it in AhaSend, so copies made before stop loading email as well."
+                            />
+                        </div>
+                        <div
+                            class="mt8"
+                            invisible="not mail_sandbox_ahasend_inbox_is_test"
+                        >
+                            <button
+                                type="object"
+                                name="action_ahasend_inbox_open"
+                                string="Open the test inbox"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                        </div>
+                        <div class="row mt8">
+                            <label
+                                for="mail_sandbox_ahasend_inbox_ip_allow_list"
+                                string="Key works from"
+                                class="col-lg-4 o_light_label"
+                            />
                             <field
-                            name="mail_sandbox_ahasend_inbox_keep_days"
-                            class="oe_inline"
-                            style="width: 4rem"
-                        /> days (0 keeps all)
+                                class="col-lg-8"
+                                name="mail_sandbox_ahasend_inbox_ip_allow_list"
+                                placeholder="Any address, or such as 203.0.113.4, 198.51.100.0/24"
+                            />
+                        </div>
+                        <div class="row mt8">
+                            <label
+                                for="mail_sandbox_ahasend_inbox_keep_days"
+                                string="Keep test email for"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <div class="col-lg-8">
+                                <field
+                                name="mail_sandbox_ahasend_inbox_keep_days"
+                                class="oe_inline"
+                                style="width: 4rem"
+                            /> days (0 keeps all)
+                            </div>
+                        </div>
+                        <div class="row mt8" groups="base.group_no_one">
+                            <label
+                                for="mail_sandbox_ahasend_inbox_api_key"
+                                string="Test inbox key"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                class="col-lg-8"
+                                name="mail_sandbox_ahasend_inbox_api_key"
+                                password="True"
+                            />
                         </div>
                     </div>
-                    <div class="row mt8">
-                        <label
-                            for="mail_sandbox_ahasend_inbox_ip_allow_list"
-                            string="Key works from"
-                            class="col-lg-4 o_light_label"
-                        />
-                        <field
-                            class="col-lg-8"
-                            name="mail_sandbox_ahasend_inbox_ip_allow_list"
-                            placeholder="Any address, or such as 203.0.113.4, 198.51.100.0/24"
-                        />
-                    </div>
-                    <div class="row mt8" groups="base.group_no_one">
-                        <label
-                            for="mail_sandbox_ahasend_inbox_api_key"
-                            string="Test inbox key"
-                            class="col-lg-4 o_light_label"
-                        />
-                        <field
-                            class="col-lg-8"
-                            name="mail_sandbox_ahasend_inbox_api_key"
-                            password="True"
-                        />
-                    </div>
-                </div>
+                </setting>
             </xpath>
         </field>
     </record>
