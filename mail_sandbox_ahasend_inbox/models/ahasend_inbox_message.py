@@ -768,8 +768,7 @@ class AhaSendInboxMessage(models.Model):
                         "Test email from %(database)s", database=self.env.cr.dbname
                     ),
                     "body_html": body,
-                    "email_from": servers._get_default_from_address()
-                    or self.env.user.email_formatted,
+                    "email_from": self._inbox_test_sender(),
                     "email_to": recipient,
                     "mail_server_id": server.id,
                     "auto_delete": False,
@@ -785,6 +784,32 @@ class AhaSendInboxMessage(models.Model):
                 )
             )
         return recipient
+
+    @api.model
+    def _inbox_test_sender(self):
+        """Return the sender of a test email.
+
+        The sandbox credential can only send from the sending domains, so the
+        sender must be on one of them: the company's default sender or the
+        user's address when it is, else an address on the sending domain.
+        """
+        domains = self._inbox_domains()
+        candidates = [
+            self.env["ir.mail_server"]._get_default_from_address(),
+            self.env.user.email_formatted if self.env.user.email else False,
+        ]
+        for candidate in candidates:
+            if candidate and self._inbox_sender_allowed(candidate, domains):
+                return candidate
+        if domains:
+            return f"odoo@{domains[0]}"
+        raise UserError(
+            self.env._(
+                "Odoo has no sender for the test email. Fill in a Sending "
+                "domain in the AhaSend settings, or an email address on your "
+                "user."
+            )
+        )
 
     @api.model
     def inbox_poll(self, force=False):

@@ -198,6 +198,27 @@ class TestAhaSendInbox(BaseCommon):
         with self.assertRaises(UserError):
             self.messages.inbox_send_test("not an address")
 
+    def test_test_email_sender(self):
+        server_class = type(self.env["ir.mail_server"])
+        user = self.env.user
+        with patch.object(
+            server_class, "_get_default_from_address", return_value=False
+        ):
+            user.email = False
+            with self.assertRaises(UserError):
+                self.messages._inbox_test_sender()
+            user.email = "tester@elsewhere.org"
+            self.assertIn("tester@elsewhere.org", self.messages._inbox_test_sender())
+            # The sandbox credential only sends from the sending domain
+            self.icp.set_param("ahasend.domain", "example.com")
+            self.assertEqual(self.messages._inbox_test_sender(), "odoo@example.com")
+            user.email = "tester@example.com"
+            self.assertIn("tester@example.com", self.messages._inbox_test_sender())
+        with patch.object(
+            server_class, "_get_default_from_address", return_value="info@example.com"
+        ):
+            self.assertEqual(self.messages._inbox_test_sender(), "info@example.com")
+
     def test_no_test_email_without_sandbox_server(self):
         self.env["ir.mail_server"]._ahasend_sandbox_server().active = False
         with self.assertRaises(UserError):
