@@ -15,6 +15,7 @@ from odoo.addons.base.tests.common import BaseCommon
 from odoo.addons.mail_ahasend.tests.common import REQUEST, configure, json_response
 
 from ..models.ir_mail_server import NEUTRALIZATION_SERVER_NAME, SANDBOX_SERVER_NAME
+from ..wizards.res_config_settings import ResConfigSettings
 
 
 @tagged("post_install", "-at_install")
@@ -241,3 +242,38 @@ class TestAhaSendSandbox(BaseCommon):
         self.assertEqual(servers, sandbox)
         self.assertTrue(sandbox.active)
         self.assertEqual(sandbox.smtp_pass, "sandbox-password")
+
+    def test_mode_change_clears_the_menu_cache(self):
+        """A menu shown or hidden by the mode (the test inbox) must follow a
+        change of the mode without a restart of the server."""
+        self._set_credential()
+        self.icp.set_param("database.is_neutralized", False)
+        self.icp.set_param("ahasend.sandbox_mode", "auto")
+        changed = "_ahasend_sandbox_mode_changed"
+        with patch.object(ResConfigSettings, changed, autospec=True) as cleared:
+            self.env["res.config.settings"].create(
+                {"mail_sandbox_ahasend_mode": "always"}
+            ).execute()
+            self.assertEqual(cleared.call_count, 1)
+            # Saving again without a change of the mode leaves the cache alone
+            self.env["res.config.settings"].create(
+                {"mail_sandbox_ahasend_mode": "always"}
+            ).execute()
+            self.assertEqual(cleared.call_count, 1)
+            self.env["res.config.settings"].create(
+                {"mail_sandbox_ahasend_mode": "auto"}
+            ).execute()
+            self.assertEqual(cleared.call_count, 2)
+
+    def test_mode_change_clears_the_registry_cache(self):
+        with patch.object(type(self.env.registry), "clear_cache") as clear_cache:
+            self.env["res.config.settings"]._ahasend_sandbox_mode_changed()
+        clear_cache.assert_called_once_with()
+
+    def test_clear_credential_clears_the_menu_cache(self):
+        self._force_sandbox()
+        changed = "_ahasend_sandbox_mode_changed"
+        with patch.object(ResConfigSettings, changed, autospec=True) as cleared:
+            settings = self.env["res.config.settings"].create({})
+            settings.action_ahasend_clear_sandbox_credential()
+        self.assertEqual(cleared.call_count, 1)
