@@ -68,9 +68,24 @@ class ResConfigSettings(models.TransientModel):
                         "this database to the test inbox in AhaSend."
                     )
                 )
+        icp = self.env["ir.config_parameter"].sudo()
+        mode_before = icp.get_param("ahasend.sandbox_mode") or SANDBOX_MODE_AUTO
         res = super().set_values()
         self.env["ir.mail_server"]._ahasend_sandbox_mode_apply()
+        if (icp.get_param("ahasend.sandbox_mode") or SANDBOX_MODE_AUTO) != mode_before:
+            self._ahasend_sandbox_mode_changed()
         return res
+
+    def _ahasend_sandbox_mode_changed(self):
+        """Clear the caches that depend on the sandbox mode.
+
+        The menus are cached per user (``ir.ui.menu.load_menus``) with the
+        menus that are hidden baked in, and a system parameter does not clear
+        that cache. Modules that show or hide a menu by the sandbox mode, such
+        as the test inbox, need it cleared, or the running server keeps
+        serving the old menus until it restarts.
+        """
+        self.env.registry.clear_cache()
 
     def action_ahasend_create_sandbox_credential(self):
         """Create a sandbox SMTP credential in AhaSend for the test copies."""
@@ -103,8 +118,11 @@ class ResConfigSettings(models.TransientModel):
         icp.set_param("ahasend.sandbox_smtp_password", False)
         # Without the credential the sandbox cannot be forced: the email of
         # this database goes out normally again
+        mode_before = icp.get_param("ahasend.sandbox_mode") or SANDBOX_MODE_AUTO
         icp.set_param("ahasend.sandbox_mode", SANDBOX_MODE_AUTO)
         self.env["ir.mail_server"]._ahasend_sandbox_mode_apply()
+        if mode_before != SANDBOX_MODE_AUTO:
+            self._ahasend_sandbox_mode_changed()
         return {"type": "ir.actions.client", "tag": "reload"}
 
     def action_ahasend_sandbox_server_setup(self):
