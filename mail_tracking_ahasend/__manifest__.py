@@ -3,7 +3,7 @@
 {
     "name": "Mail tracking for AhaSend",
     "summary": "Mail tracking and AhaSend webhooks integration",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Social Network",
     "website": "https://github.com/AhaSend/odoo-ahasend",
     "author": "AhaSend B.V.",
@@ -11,8 +11,10 @@
     "license": "AGPL-3",
     "application": False,
     "installable": True,
-    "depends": ["mail_ahasend", "mail_tracking"],
+    "depends": ["mail_ahasend", "mail_tracking", "queue_job"],
     "data": [
+        "data/ir_cron.xml",
+        "data/queue_job_data.xml",
         "views/mail_tracking_email.xml",
         "views/res_partner.xml",
         "wizards/res_config_settings_views.xml",

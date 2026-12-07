@@ -21,7 +21,9 @@ class MailTrackingController(main.MailTrackingController):
         """Receive the events of AhaSend's tracking webhook.
 
         Events for mail this database did not send are acknowledged and
-        dropped.
+        dropped. An event that may be for an email whose transaction is not
+        committed yet is acknowledged and held in a job, which applies it once
+        the email's tracking record exists.
         """
         return ahasend_dispatch(db, "ahasend.webhook_secret", self._ahasend_track)
 
@@ -30,4 +32,4 @@ class MailTrackingController(main.MailTrackingController):
         if payload.get("type") == "suppression.created":
             trackings._ahasend_suppression_process(payload)
         else:
-            trackings._ahasend_event_process(payload, delivery_id)
+            trackings._ahasend_event_process(payload, delivery_id, defer=True)
