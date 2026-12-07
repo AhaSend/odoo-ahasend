@@ -7,9 +7,10 @@ from datetime import datetime, timedelta, timezone
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import email_split
+from odoo.tools import email_split, float_compare
 
 from odoo.addons.mail_ahasend.models.ahasend_api import AhaSendError
+from odoo.addons.queue_job.exception import RetryableJobError
 
 _logger = logging.getLogger(__name__)
 
@@ -55,12 +56,29 @@ STALE_STATES = {
     "delivered": {"opened", "spam", "unsub"},
 }
 
+# Odoo can send an email over SMTP before the transaction that creates its
+# tracking record is committed, and AhaSend's webhook can be faster than that
+# commit. An event that may be for such an email waits in a job, which looks
+# for the tracking record again after a wait that grows from DEFERRED_WAIT_MIN
+# to DEFERRED_WAIT_MAX seconds, until the event is older than the number of
+# hours in the system parameter ahasend.deferred_event_hours
+DEFERRED_EVENT_HOURS = 2
+DEFERRED_WAIT_MIN = 10
+DEFERRED_WAIT_MAX = 10 * 60
+# Part of every Message-ID that Odoo makes
+# (odoo.tools.mail.generate_tracking_message_id). The host name that follows
+# differs per worker or container, so it is not compared.
+ODOO_MESSAGE_ID_MARK = "-openerp-"
+
 
 # Sync from AhaSend looks back this many days, or less when AhaSend keeps the
 # message metadata of the account for a shorter time
 SYNC_DAYS = 2
 # Tracking states that a later AhaSend status can still change
 SYNC_STATES = ("sent", "deferred", "delivered")
+# The hourly sync is a backstop for lost webhook events: it checks the emails
+# that have no news yet, and leaves opens of delivered emails to the button
+CRON_SYNC_STATES = ("sent", "deferred")
 # Up to this many emails, the sync asks AhaSend for each email. Above it, the
 # sync reads the account's messages of the period page by page, which takes
 # far fewer calls.
@@ -215,15 +233,119 @@ class MailTrackingEmail(models.Model):
         return metadata
 
     @api.model
-    def _ahasend_event_process(self, payload, event_id, tracking=None):
+    def _ahasend_event_maybe_ours(self, payload):
+        """Tell whether a message event without a tracking record may be for
+        an email that this database sent and has not committed yet.
+
+        Mail of another system on the same AhaSend account is told apart by
+        the account, the sending domains of this database and the shape of
+        the Message-ID that Odoo makes.
+
+        :param payload: the decoded body of a message webhook
+        """
+        data = payload.get("data") or {}
+        ahasend = self.env["ahasend.api"]
+        account_id = ahasend._ahasend_values().account_id
+        if (
+            account_id
+            and data.get("account_id")
+            and str(data["account_id"]).lower() != account_id.lower()
+        ):
+            return False
+        # No domains means that this database uses all domains of the account
+        domains = [domain.lower() for domain in ahasend._ahasend_domains()]
+        if domains:
+            senders = email_split(data.get("from") or "")
+            if not senders or senders[0].rpartition("@")[2].lower() not in domains:
+                return False
+        if ODOO_MESSAGE_ID_MARK not in (data.get("message_id_header") or ""):
+            return False
+        return bool(email_split(data.get("recipient") or ""))
+
+    @api.model
+    def _ahasend_event_defer(self, payload, event_id):
+        """Hold a message event until the email it is about is committed.
+
+        AhaSend counts a delivery as done once Odoo answers it, so Odoo keeps
+        the event in a job of its own. A repeated delivery with the same
+        ``webhook-id`` adds no second job.
+        """
+        data = payload.get("data") or {}
+        _logger.info(
+            "AhaSend: no tracking yet for %s to %s, %s waits",
+            data.get("message_id_header"),
+            data.get("recipient"),
+            payload.get("type"),
+        )
+        self.browse().with_delay(
+            eta=DEFERRED_WAIT_MIN,
+            identity_key=f"ahasend:{event_id}" if event_id else None,
+        )._ahasend_event_deferred(payload, event_id, fields.Datetime.now())
+
+    @api.model
+    def _ahasend_deferred_event_hours(self):
+        """Return how many hours a held event waits for its email."""
+        value = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("ahasend.deferred_event_hours", DEFERRED_EVENT_HOURS)
+        )
+        try:
+            return float(value)
+        except ValueError:
+            return DEFERRED_EVENT_HOURS
+
+    @api.model
+    def _ahasend_event_deferred(self, payload, event_id, received_at):
+        """Apply an AhaSend event that arrived before its email was committed.
+
+        The job runs again while the tracking record is missing, until the
+        event is older than the window. Then the email was not sent by this
+        database after all, and the job ends without an error.
+
+        :param received_at: when the webhook arrived, in UTC
+        """
+        data = payload.get("data") or {}
+        tracking = self._ahasend_find_tracking(
+            data.get("message_id_header"), data.get("recipient")
+        )
+        if tracking:
+            events = self._ahasend_event_process(payload, event_id, tracking=tracking)
+            return f"Applied to tracking {tracking.id}: {len(events)} event(s)"
+        age = (fields.Datetime.now() - received_at).total_seconds()
+        if age < self._ahasend_deferred_event_hours() * 3600:
+            # Each wait is as long as the event is old: tries after about 10,
+            # 20, 40 and 80 seconds, and so on. The retry counter stays at
+            # zero, so the job never ends up failed for this.
+            wait = int(min(max(age, DEFERRED_WAIT_MIN), DEFERRED_WAIT_MAX))
+            raise RetryableJobError(
+                f"No tracking yet for {data.get('message_id_header')}, "
+                f"next try in {wait} seconds",
+                seconds=wait,
+                ignore_retry=True,
+            )
+        _logger.info(
+            "AhaSend: no tracking for %s to %s after %s hours, %s dropped",
+            data.get("message_id_header"),
+            data.get("recipient"),
+            self._ahasend_deferred_event_hours(),
+            payload.get("type"),
+        )
+        return "No tracking found, the event is dropped"
+
+    @api.model
+    def _ahasend_event_process(self, payload, event_id, tracking=None, defer=False):
         """Turn one AhaSend message webhook into a mail.tracking.event.
 
         :param payload: the decoded webhook body
         :param event_id: the ``webhook-id`` header, stable across retries
         :param tracking: the tracking record of the email, when the caller
             knows it; else it is found by Message-ID and recipient
+        :param defer: hold an event without a tracking record in a job when
+            it may be for an email that is not committed yet; only the
+            webhook does this
         :return: the created events, or an empty recordset when the event is
-            ignored
+            ignored or held
         """
         events = self.env["mail.tracking.event"]
         event_type = AHASEND_EVENT_TYPES.get(payload.get("type"))
@@ -244,6 +366,9 @@ class MailTrackingEmail(models.Model):
                 data.get("message_id_header"), data.get("recipient")
             )
         if not tracking:
+            if defer and self._ahasend_event_maybe_ours(payload):
+                self._ahasend_event_defer(payload, event_id)
+                return events
             # Mail sent by another system or another database on the account
             _logger.debug(
                 "AhaSend: no tracking for %s to %s",
@@ -264,7 +389,35 @@ class MailTrackingEmail(models.Model):
             tracking.id,
             data.get("recipient"),
         )
-        return tracking.event_create(event_type, metadata)
+        # Events also arrive out of order in ways that STALE_STATES does not
+        # cover, and held events are applied late. An event older than the
+        # newest one on the tracking is recorded with its effects, such as a
+        # bounce on the partner, but leaves the state as it is. The sent
+        # event carries Odoo's clock, not AhaSend's, so it is not compared.
+        # A stored timestamp can be off by a few microseconds: they are
+        # compared to the millisecond.
+        state = tracking.state
+        newest = max(
+            tracking.sudo()
+            .tracking_event_ids.filtered(lambda event: event.event_type != "sent")
+            .mapped("timestamp"),
+            default=0,
+        )
+        events = tracking.event_create(event_type, metadata)
+        timestamp = metadata.get("timestamp")
+        if (
+            timestamp
+            and newest
+            and float_compare(timestamp, newest, precision_digits=3) < 0
+            and tracking.state != state
+        ):
+            _logger.debug(
+                "AhaSend: %s is older than the last event, state stays %s",
+                event_type,
+                state,
+            )
+            tracking.sudo().write({"state": state})
+        return events
 
     def action_manual_check_ahasend(self):
         """Fetch the message status from AhaSend, for a missed webhook."""
@@ -352,7 +505,27 @@ class MailTrackingEmail(models.Model):
         return SYNC_DAYS
 
     @api.model
-    def _ahasend_sync(self):
+    def _ahasend_sync_cron(self):
+        """Catch up on lost webhook events every hour.
+
+        Nothing happens while AhaSend or its tracking is not connected. An
+        error of AhaSend is logged: the next run tries again.
+        """
+        icp = self.env["ir.config_parameter"].sudo()
+        if (
+            not icp.get_param("ahasend.enabled")
+            or not icp.get_param("ahasend.webhook_secret")
+            or not self.env["ahasend.api"]._ahasend_values().api_key
+        ):
+            return
+        try:
+            self._ahasend_sync(states=CRON_SYNC_STATES)
+        except UserError as error:
+            # Also an AhaSendError, which is a UserError
+            _logger.warning("AhaSend: the scheduled sync failed: %s", error)
+
+    @api.model
+    def _ahasend_sync(self, states=SYNC_STATES):
         """Fetch the AhaSend status of the recent emails that can still change.
 
         This catches up on webhook events that Odoo missed, for example while
@@ -362,12 +535,13 @@ class MailTrackingEmail(models.Model):
         messages than one run reads, the statuses found so far are kept and
         ``complete`` is False.
 
+        :param states: the tracking states to check
         :return: a dict with ``days``, ``checked`` (the emails that can still
             change), ``updated`` (those with a new state) and ``complete``
         """
         days = self._ahasend_sync_days()
         since = fields.Datetime.now() - timedelta(days=days)
-        domain = [("time", ">=", since), ("state", "in", SYNC_STATES)]
+        domain = [("time", ">=", since), ("state", "in", list(states))]
         if "mail_stats_id" in self._fields:
             # The email of a mailing keeps its Message-ID on the mailing trace
             domain += [
