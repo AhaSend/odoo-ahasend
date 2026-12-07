@@ -491,6 +491,9 @@ class TestAhaSend(BaseCommon):
         self.env["ir.config_parameter"].sudo().set_param(
             "ahasend.domain", "example.com"
         )
+        # Taken before the call: the end date is counted from a later moment,
+        # so a second passing in between cannot make it a day short
+        before = fields.Datetime.now()
         with patch(REQUEST, return_value=json_response({"data": []})) as request:
             self.partner.action_ahasend_suppress()
         self.assertEqual(request.call_args.args[0], "POST")
@@ -500,7 +503,7 @@ class TestAhaSend(BaseCommon):
         expires_at = fields.Datetime.to_datetime(
             body["expires_at"].replace("T", " ").replace("Z", "")
         )
-        self.assertEqual((expires_at - fields.Datetime.now()).days, 365)
+        self.assertEqual((expires_at - before).days, 365)
         self.assertTrue(body["expires_at"].endswith("Z"))
         self.assertTrue(self.partner.email_bounced)
         with patch(REQUEST, return_value=json_response(None)) as request:
@@ -512,6 +515,7 @@ class TestAhaSend(BaseCommon):
         self.env["ir.config_parameter"].sudo().set_param(
             "ahasend.suppression_days", "30"
         )
+        before = fields.Datetime.now()
         with patch(REQUEST, return_value=json_response({"data": []})) as request:
             self.partner.action_ahasend_suppress()
         expires_at = fields.Datetime.to_datetime(
@@ -519,7 +523,7 @@ class TestAhaSend(BaseCommon):
             .replace("T", " ")
             .replace("Z", "")
         )
-        self.assertEqual((expires_at - fields.Datetime.now()).days, 30)
+        self.assertEqual((expires_at - before).days, 30)
 
     def test_suppression_reason_is_plain_text(self):
         reason = '<a href="https://example.com/x">click</a>'
