@@ -8,6 +8,7 @@
     "website": "https://github.com/AhaSend/odoo-ahasend",
     "author": "AhaSend B.V.",
     "maintainers": ["MarkNLD"],
+    "development_status": "Beta",
     "license": "AGPL-3",
     "application": False,
     "installable": True,
