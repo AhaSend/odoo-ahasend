@@ -5,7 +5,9 @@ In the production database:
 2.  In the *Test inbox in Odoo* box below it, click *Turn on the test
     inbox*. Odoo creates an AhaSend API key that may only read messages,
     limited to the sending domain when one is set, and stores it. The API key of the AhaSend
-    settings needs the scope `api-keys:write` for this.
+    settings needs the scopes `api-keys:write`, to create the key and
+    update its IP allow list, and `api-keys:delete`, to delete it again
+    when you turn the test inbox off.
 
 To limit where the key works, fill in the IP addresses or ranges of the
 servers that run test copies under *IP Allow List*, before or after

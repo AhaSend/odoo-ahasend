@@ -45,8 +45,10 @@ To configure this module, you need to:
 1. Set up the AhaSend account in *Settings > General Settings > Emails*,
    as the *AhaSend* module (``mail_ahasend``) describes. The API key
    needs the scopes ``routes:write:all`` and ``routes:delete:all``.
-2. Point the MX records of the domain of Odoo's aliases to AhaSend, as
-   the domain details in the AhaSend dashboard show.
+2. Add the domain of Odoo's aliases to the AhaSend account, and point
+   its MX records to AhaSend, as the domain details in the AhaSend
+   dashboard show. Odoo can only connect inbound email for a domain that
+   is in the AhaSend account.
 3. In AhaSend, set the message data retention of the account to 1 day or
    more: AhaSend discards inbound email at 0 days.
 4. In the *AhaSend inbound email* box, check the *Inbound domain*. It is
