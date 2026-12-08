@@ -21,21 +21,37 @@ This branch is for Odoo 18.0. The setup guide is at
 
 Available addons
 ----------------
-addon | version | summary
---- | --- | ---
-[mail_ahasend](mail_ahasend/) | 18.0.1.0.0 | Connect Odoo to AhaSend, the European email service
-[mail_tracking_ahasend](mail_tracking_ahasend/) | 18.0.1.0.0 | Mail tracking and AhaSend webhooks integration
-[mail_inbound_ahasend](mail_inbound_ahasend/) | 18.0.1.0.0 | Receive email for Odoo's aliases from AhaSend inbound routes
-[mass_mailing_ahasend](mass_mailing_ahasend/) | 18.0.1.0.0 | Send mailings from a marketing domain of their own in AhaSend
-[mail_sandbox_ahasend](mail_sandbox_ahasend/) | 18.0.1.0.0 | Send the email of neutralized copies to the AhaSend sandbox
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[mail_ahasend](mail_ahasend/) | 18.0.1.0.0 | <a href='https://github.com/MarkNLD'><img src='https://github.com/MarkNLD.png' width='32' height='32' style='border-radius:50%;' alt='MarkNLD'/></a> | Connect Odoo to AhaSend, the European email service
+[mail_inbound_ahasend](mail_inbound_ahasend/) | 18.0.1.0.0 | <a href='https://github.com/MarkNLD'><img src='https://github.com/MarkNLD.png' width='32' height='32' style='border-radius:50%;' alt='MarkNLD'/></a> | Receive email for Odoo's aliases from AhaSend inbound routes
+[mail_sandbox_ahasend](mail_sandbox_ahasend/) | 18.0.1.0.1 | <a href='https://github.com/MarkNLD'><img src='https://github.com/MarkNLD.png' width='32' height='32' style='border-radius:50%;' alt='MarkNLD'/></a> | Send the email of neutralized copies to the AhaSend sandbox
+[mail_sandbox_ahasend_inbox](mail_sandbox_ahasend_inbox/) | 18.0.1.0.0 | <a href='https://github.com/MarkNLD'><img src='https://github.com/MarkNLD.png' width='32' height='32' style='border-radius:50%;' alt='MarkNLD'/></a> | Read the email of test copies in Odoo, loaded from AhaSend
+[mail_tracking_ahasend](mail_tracking_ahasend/) | 18.0.1.1.0 | <a href='https://github.com/MarkNLD'><img src='https://github.com/MarkNLD.png' width='32' height='32' style='border-radius:50%;' alt='MarkNLD'/></a> | Mail tracking and AhaSend webhooks integration
+[mass_mailing_ahasend](mass_mailing_ahasend/) | 18.0.1.0.0 | <a href='https://github.com/MarkNLD'><img src='https://github.com/MarkNLD.png' width='32' height='32' style='border-radius:50%;' alt='MarkNLD'/></a> | Send mailings from a marketing domain of their own in AhaSend
 
 [//]: # (end addons)
 
 <!-- prettier-ignore-end -->
 
 Install the features you want. Each one installs `mail_ahasend`, which holds
-the account settings. Delivery tracking also needs `mail_tracking` from
-[OCA/mail](https://github.com/OCA/mail). To see AhaSend events in the statistics of a mailing, add mail_tracking_mass_mailing from the same repository.
+the account settings.
+
+Delivery tracking (`mail_tracking_ahasend`) also needs two OCA modules:
+`mail_tracking` from [OCA/mail](https://github.com/OCA/mail) and `queue_job`
+from [OCA/queue](https://github.com/OCA/queue). `queue_job` holds AhaSend
+events that arrive before Odoo has saved the email, and applies them once the
+email is there. Its jobs only run with the job runner: add `queue_job` to
+`server_wide_modules` in the Odoo configuration and run Odoo with at least one
+worker. On Odoo.sh, use `queue_job_cron_jobrunner` where it exists for your
+Odoo version. The configuration section of `mail_tracking_ahasend` has the
+details.
+
+When you update from an earlier version of `mail_tracking_ahasend`, put
+`queue_job` in the addons path first; the update fails without it.
+
+To see AhaSend events in the statistics of a mailing, add
+`mail_tracking_mass_mailing` from OCA/mail as well.
 
 ## License
 
