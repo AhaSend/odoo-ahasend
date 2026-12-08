@@ -420,8 +420,9 @@ inbox</em> setting is <em>Always</em>.</p>
 <li>In the <em>Test inbox in Odoo</em> box below it, click <em>Turn on the test
 inbox</em>. Odoo creates an AhaSend API key that may only read messages,
 limited to the sending domain when one is set, and stores it. The API
-key of the AhaSend settings needs the scope <tt class="docutils literal"><span class="pre">api-keys:write</span></tt> for
-this.</li>
+key of the AhaSend settings needs the scopes <tt class="docutils literal"><span class="pre">api-keys:write</span></tt>, to
+create the key and update its IP allow list, and <tt class="docutils literal"><span class="pre">api-keys:delete</span></tt>,
+to delete it again when you turn the test inbox off.</li>
 </ol>
 <p>To limit where the key works, fill in the IP addresses or ranges of the
 servers that run test copies under <em>IP Allow List</em>, before or after
