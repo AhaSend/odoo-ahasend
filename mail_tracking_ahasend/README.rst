@@ -79,6 +79,29 @@ secret*.
 A suppression that you add from a contact lasts 365 days. Set the system
 parameter ``ahasend.suppression_days`` for another number of days.
 
+This module needs the OCA module *Job Queue* (``queue_job``) with a
+running job runner: ``server_wide_modules = web,queue_job`` in the Odoo
+configuration and at least one worker, as the *Job Queue* module
+describes. On Odoo.sh, use the OCA module ``queue_job_cron_jobrunner``
+instead, where it exists for your Odoo version.
+
+Odoo can send an email before the transaction that creates its tracking
+record is committed, for example in a scheduled action that commits once
+at the end. AhaSend's webhook can then arrive before Odoo knows the
+email. An event that may be for such an email (same AhaSend account, a
+sending domain of this database, a Message-ID made by Odoo) is answered
+at once and held in a job of the channel ``root.ahasend``. The job looks
+for the email again after about 10 seconds, then after waits that double
+up to 10 minutes, and applies the event once the email is there. After 2
+hours it gives up quietly. Set the system parameter
+``ahasend.deferred_event_hours`` for another number of hours. Events
+that clearly belong to mail of another system are dropped as before.
+
+Every hour, the scheduled action *AhaSend: sync delivery statuses* asks
+AhaSend for the status of the emails of the last 2 days that are still
+*Sent* or *Deferred*, as a backstop for events that never reached Odoo.
+It does nothing while tracking is not connected.
+
 The full setup guide is at https://ahasend.com/docs/guides/odoo.
 
 Usage
@@ -116,6 +139,9 @@ Known issues / Roadmap
 
 -  AhaSend has no email validation API, so there is no equivalent of the
    mailbox validity check of *mail_tracking_mailgun*.
+-  Two Odoo databases that share an AhaSend account and a sending domain
+   cannot be told apart. Each holds the events of the other database's
+   mail, retries them until the waiting time ends, then drops them.
 
 Bug Tracker
 ===========
