@@ -7,6 +7,10 @@ from odoo.addons.mail_ahasend.tests.common import sign as sign_base
 
 WEBHOOK_SECRET = "aha-whsec-test-secret"
 MESSAGE_ID = "<test-ahasend-id@odoo.example.com>"
+# The shape of odoo.tools.mail.generate_tracking_message_id
+ODOO_MESSAGE_ID = (
+    "<846392018345920.1764064216.687031202316284-openerp-42-mail.mail@odoo-worker-1>"
+)
 RECIPIENT = "to@example.com"
 
 
@@ -43,7 +47,7 @@ def configure(env):
     )
 
 
-def create_tracking(env, recipient=RECIPIENT):
+def create_tracking(env, recipient=RECIPIENT, message_id=MESSAGE_ID):
     """Create a mail.mail with a known Message-ID and its tracking record."""
     mail = env["mail.mail"].create(
         {
@@ -51,7 +55,7 @@ def create_tracking(env, recipient=RECIPIENT):
             "email_from": "from@example.com",
             "email_to": recipient,
             "body_html": "<p>This is a test message</p>",
-            "message_id": MESSAGE_ID,
+            "message_id": message_id,
         }
     )
     mail.send()

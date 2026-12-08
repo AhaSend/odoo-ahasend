@@ -429,6 +429,26 @@ and <em>Suppression Created</em>, and copy the webhook’s secret into <em>Webho
 secret</em>.</p>
 <p>A suppression that you add from a contact lasts 365 days. Set the system
 parameter <tt class="docutils literal">ahasend.suppression_days</tt> for another number of days.</p>
+<p>This module needs the OCA module <em>Job Queue</em> (<tt class="docutils literal">queue_job</tt>) with a
+running job runner: <tt class="docutils literal">server_wide_modules = web,queue_job</tt> in the Odoo
+configuration and at least one worker, as the <em>Job Queue</em> module
+describes. On Odoo.sh, use the OCA module <tt class="docutils literal">queue_job_cron_jobrunner</tt>
+instead, where it exists for your Odoo version.</p>
+<p>Odoo can send an email before the transaction that creates its tracking
+record is committed, for example in a scheduled action that commits once
+at the end. AhaSend’s webhook can then arrive before Odoo knows the
+email. An event that may be for such an email (same AhaSend account, a
+sending domain of this database, a Message-ID made by Odoo) is answered
+at once and held in a job of the channel <tt class="docutils literal">root.ahasend</tt>. The job looks
+for the email again after about 10 seconds, then after waits that double
+up to 10 minutes, and applies the event once the email is there. After 2
+hours it gives up quietly. Set the system parameter
+<tt class="docutils literal">ahasend.deferred_event_hours</tt> for another number of hours. Events
+that clearly belong to mail of another system are dropped as before.</p>
+<p>Every hour, the scheduled action <em>AhaSend: sync delivery statuses</em> asks
+AhaSend for the status of the emails of the last 2 days that are still
+<em>Sent</em> or <em>Deferred</em>, as a backstop for events that never reached Odoo.
+It does nothing while tracking is not connected.</p>
 <p>The full setup guide is at <a class="reference external" href="https://ahasend.com/docs/guides/odoo">https://ahasend.com/docs/guides/odoo</a>.</p>
 </div>
 <div class="section" id="usage">
@@ -461,6 +481,9 @@ can use them.</p>
 <ul class="simple">
 <li>AhaSend has no email validation API, so there is no equivalent of the
 mailbox validity check of <em>mail_tracking_mailgun</em>.</li>
+<li>Two Odoo databases that share an AhaSend account and a sending domain
+cannot be told apart. Each holds the events of the other database’s
+mail, retries them until the waiting time ends, then drops them.</li>
 </ul>
 </div>
 <div class="section" id="bug-tracker">
