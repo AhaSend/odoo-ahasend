@@ -10,6 +10,8 @@ other AhaSend modules use:
 - *AhaSend sandbox for test copies* (`mail_sandbox_ahasend`) sends the
   email of neutralized copies to the AhaSend sandbox, where it can be
   viewed but is never delivered.
+- *AhaSend test inbox* (`mail_sandbox_ahasend_inbox`) shows that sandbox
+  email in the test copy itself, loaded from AhaSend.
 - *Email Marketing through AhaSend* (`mass_mailing_ahasend`) sends the
   mailings of Email Marketing from a marketing domain of their own.
 

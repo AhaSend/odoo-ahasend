@@ -400,8 +400,10 @@ and Odoo refuses a delivery whose signature does not match.</p>
 <li>Set up the AhaSend account in <em>Settings &gt; General Settings &gt; Emails</em>,
 as the <em>AhaSend</em> module (<tt class="docutils literal">mail_ahasend</tt>) describes. The API key
 needs the scopes <tt class="docutils literal">routes:write:all</tt> and <tt class="docutils literal">routes:delete:all</tt>.</li>
-<li>Point the MX records of the domain of Odoo’s aliases to AhaSend, as
-the domain details in the AhaSend dashboard show.</li>
+<li>Add the domain of Odoo’s aliases to the AhaSend account, and point
+its MX records to AhaSend, as the domain details in the AhaSend
+dashboard show. Odoo can only connect inbound email for a domain that
+is in the AhaSend account.</li>
 <li>In AhaSend, set the message data retention of the account to 1 day or
 more: AhaSend discards inbound email at 0 days.</li>
 <li>In the <em>AhaSend inbound email</em> box, check the <em>Inbound domain</em>. It is
