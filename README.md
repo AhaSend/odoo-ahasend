@@ -37,15 +37,12 @@ addon | version | maintainers | summary
 Install the features you want. Each one installs `mail_ahasend`, which holds
 the account settings.
 
-Delivery tracking (`mail_tracking_ahasend`) also needs two OCA modules:
-`mail_tracking` from [OCA/mail](https://github.com/OCA/mail) and `queue_job`
-from [OCA/queue](https://github.com/OCA/queue). `queue_job` holds AhaSend
-events that arrive before Odoo has saved the email, and applies them once the
-email is there. Its jobs only run with the job runner: add `queue_job` to
-`server_wide_modules` in the Odoo configuration and run Odoo with at least one
-worker. On Odoo.sh, use `queue_job_cron_jobrunner` where it exists for your
-Odoo version. The configuration section of `mail_tracking_ahasend` has the
-details.
+Delivery tracking (`mail_tracking_ahasend`) also needs `mail_tracking` from
+[OCA/mail](https://github.com/OCA/mail) and `queue_job` from
+[OCA/queue](https://github.com/OCA/queue), with its job runner running: add
+`queue_job` to `server_wide_modules` and run at least one worker. On Odoo.sh,
+use `queue_job_cron_jobrunner` if it exists for your Odoo version. See the
+configuration section of `mail_tracking_ahasend` for details.
 
 When you update from an earlier version of `mail_tracking_ahasend`, put
 `queue_job` in the addons path first; the update fails without it.
