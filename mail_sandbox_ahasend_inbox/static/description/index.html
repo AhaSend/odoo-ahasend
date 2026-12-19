@@ -422,7 +422,9 @@ inbox</em>. Odoo creates an AhaSend API key that may only read messages,
 limited to the sending domain when one is set, and stores it. The API
 key of the AhaSend settings needs the scopes <tt class="docutils literal"><span class="pre">api-keys:write</span></tt>, to
 create the key and update its IP allow list, and <tt class="docutils literal"><span class="pre">api-keys:delete</span></tt>,
-to delete it again when you turn the test inbox off.</li>
+to delete it again when you turn the test inbox off. To give the new
+key its scope, it also needs <tt class="docutils literal">messages:read:all</tt>, or
+<tt class="docutils literal"><span class="pre">messages:read:{domain}</span></tt> for each domain that Odoo sends from.</li>
 </ol>
 <p>To limit where the key works, fill in the IP addresses or ranges of the
 servers that run test copies under <em>IP Allow List</em>, before or after
