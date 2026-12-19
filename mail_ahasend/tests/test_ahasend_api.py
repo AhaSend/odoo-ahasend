@@ -99,7 +99,8 @@ class TestAhaSendApi(BaseCommon):
 
     def test_request_error_names_missing_scope(self):
         answer = json_response(
-            {"message": "api key does not have sufficient permissions"}, status=403
+            {"message": "insufficient permissions for the required scope"},
+            status=403,
         )
         with (
             patch(REQUEST, return_value=answer),
@@ -111,13 +112,52 @@ class TestAhaSendApi(BaseCommon):
 
     def test_request_error_ip_allow_list(self):
         answer = json_response(
-            {"message": "Request rejected by the API key IP allow list"}, status=403
+            {"message": "source IP 203.0.113.9 is not allowed for this API key"},
+            status=403,
         )
         with (
             patch(REQUEST, return_value=answer),
             self.assertRaisesRegex(UserError, "IP allow list"),
         ):
             self.api._ahasend_request("GET", "/messages")
+
+    def test_request_error_names_scopes_of_the_answer(self):
+        answer = json_response(
+            {
+                "message": "insufficient permissions for scope "
+                "'messages:read:{example.com}'"
+            },
+            status=403,
+        )
+        with patch(REQUEST, return_value=answer), self.assertRaises(UserError) as e:
+            self.api._ahasend_request("POST", "/api-keys", json={})
+        self.assertIn(
+            "needs the messages:read:{example.com} permission", str(e.exception)
+        )
+        self.assertNotIn("api-keys:write", str(e.exception))
+
+    def test_request_error_names_several_scopes_of_the_answer(self):
+        answer = json_response(
+            {
+                "message": "insufficient permissions for scope "
+                "'domains:read', 'messages:read:all'"
+            },
+            status=403,
+        )
+        with (
+            patch(REQUEST, return_value=answer),
+            self.assertRaisesRegex(
+                UserError, "needs the domains:read, messages:read:all permissions"
+            ),
+        ):
+            self.api._ahasend_request("POST", "/api-keys", json={})
+
+    def test_request_error_other_refusal_shows_the_answer(self):
+        answer = json_response({"message": "account is paused"}, status=403)
+        with patch(REQUEST, return_value=answer), self.assertRaises(UserError) as e:
+            self.api._ahasend_request("POST", "/webhooks", json={})
+        self.assertIn("account is paused", str(e.exception))
+        self.assertNotIn("webhooks:write:all", str(e.exception))
 
     def test_scope(self):
         for method, path, scope in (
@@ -154,7 +194,10 @@ class TestAhaSendApi(BaseCommon):
             self.assertFalse(self.api._ahasend_delete("/webhooks/wh-1"))
 
     def test_delete_without_scope(self):
-        answer = json_response({"message": "Forbidden"}, status=403)
+        answer = json_response(
+            {"message": "insufficient permissions for the required scope"},
+            status=403,
+        )
         with patch(REQUEST, return_value=answer), self.assertRaises(AhaSendError) as e:
             self.api._ahasend_delete("/webhooks/wh-1")
         self.assertEqual(e.exception.status, 403)

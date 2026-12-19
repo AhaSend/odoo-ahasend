@@ -291,6 +291,15 @@ msgstr ""
 
 #. module: mail_ahasend
 #. odoo-python
+#: code:addons/mail_ahasend/models/ahasend_api.py:0
+msgid ""
+"The AhaSend API key may not do this: it needs the %(scopes)s permissions. "
+"Edit the key in the AhaSend dashboard, under Account Settings, API Keys, and"
+" add the permissions."
+msgstr ""
+
+#. module: mail_ahasend
+#. odoo-python
 #: code:addons/mail_ahasend/wizards/res_config_settings.py:0
 msgid ""
 "The DNS records of %(domain)s are not verified yet. Finish the DNS setup in "
