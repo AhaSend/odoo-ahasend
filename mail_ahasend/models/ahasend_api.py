@@ -5,6 +5,7 @@ import base64
 import hashlib
 import hmac
 import logging
+import re
 import time
 from collections import namedtuple
 
@@ -37,6 +38,12 @@ AhaSendParameters = namedtuple(
 DOMAIN_SCOPED_RESOURCES = ("messages", "routes", "smtp-credentials", "webhooks")
 # The scope action of each HTTP method
 SCOPE_ACTIONS = {"GET": "read", "DELETE": "delete"}
+# AhaSend's answer when the key lacks the scope of the route
+MISSING_SCOPE_ANSWER = "insufficient permissions for the required scope"
+# The answers of AhaSend that refuse the address of the caller
+IP_REFUSED_ANSWERS = ("is not allowed for this api key", "ip allow list")
+# A scope that an answer of AhaSend names in quotes, such as 'domains:read'
+QUOTED_SCOPE = re.compile(r"'([a-z][a-z-]*(?::[^'\s]+)+)'")
 
 
 class AhaSendError(UserError):
@@ -191,7 +198,8 @@ class AhaSendApi(models.AbstractModel):
                 "AhaSend does not accept the API key. Check the account ID and "
                 "the secret key in the AhaSend settings."
             )
-        if status == 403 and "ip allow list" in (message or "").lower():
+        answer = (message or "").lower()
+        if status == 403 and any(text in answer for text in IP_REFUSED_ANSWERS):
             return self.env._(
                 "AhaSend refused the request from this server: the API key only "
                 "works from the IP addresses in its IP allow list. Add the "
@@ -199,13 +207,26 @@ class AhaSendApi(models.AbstractModel):
                 "manages the key in AhaSend."
             )
         if status == 403:
-            scope = self._ahasend_scope(method, path)
-            if scope:
+            # The scopes that AhaSend names are the ones the key lacks. Its
+            # plain refusal of a route names none: the route tells the scope.
+            scopes = QUOTED_SCOPE.findall(message or "")
+            if not scopes and (not answer or MISSING_SCOPE_ANSWER in answer):
+                scope = self._ahasend_scope(method, path)
+                scopes = [scope] if scope else []
+            if len(scopes) == 1:
                 return self.env._(
                     "The AhaSend API key may not do this: it needs the %(scope)s "
                     "permission. Edit the key in the AhaSend dashboard, under "
                     "Account Settings, API Keys, and add the permission.",
-                    scope=scope,
+                    scope=scopes[0],
+                )
+            if scopes:
+                return self.env._(
+                    "The AhaSend API key may not do this: it needs the "
+                    "%(scopes)s permissions. Edit the key in the AhaSend "
+                    "dashboard, under Account Settings, API Keys, and add the "
+                    "permissions.",
+                    scopes=", ".join(scopes),
                 )
             return self.env._(
                 "The AhaSend API key may not do this (%(message)s). Check its "

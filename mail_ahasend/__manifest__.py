@@ -3,7 +3,7 @@
 {
     "name": "AhaSend",
     "summary": "Connect Odoo to AhaSend, the European email service",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Social Network",
     "website": "https://github.com/AhaSend/odoo-ahasend",
     "author": "AhaSend B.V.",
